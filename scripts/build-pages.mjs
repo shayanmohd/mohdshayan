@@ -114,8 +114,8 @@ function shell({ title, description, path, active, body, jsonld, noindex = false
     <link rel="alternate" type="application/rss+xml" title="Mohd Shayan" href="${site.url}/feed.xml">
     <link rel="shortcut icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#eef0f2">
+    <meta name="msapplication-TileColor" content="#eef0f2">
     <script>(function(){try{var m=document.cookie.match(/(?:^|; )theme=(dark|light)/);var s=m?m[1]:localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
     <link rel="preload" href="/assets/fonts/archivo-normal-62-125-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>${path.startsWith('/blog/') && path !== '/blog/' ? '\n    <link rel="preload" href="/assets/fonts/newsreader-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>' : ''}
     <link rel="stylesheet" href="/assets/site.css">
@@ -303,7 +303,7 @@ function galleryPage() {
                     <button type="button" class="lb-btn" style="right:.75rem" data-next aria-label="Next">${icon('arrow-right')}</button>
                     <button type="button" class="lb-close" data-close aria-label="Close">${icon('x')}</button>
                 </div>
-                <p class="meta text-center mt-3" style="color:rgba(255,255,255,0.75);" data-caption></p>
+                <p class="meta text-center mt-3" style="color:rgba(221,225,229,0.75);" data-caption></p>
             </dialog>` : `            <div class="mt-12">
                 <p class="text-body">Photographs and video from this work are being added.</p>
             </div>`;

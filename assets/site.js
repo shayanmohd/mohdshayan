@@ -10,7 +10,7 @@
       else document.documentElement.removeAttribute('data-theme');
       themeIcon.querySelector('use').setAttribute('href', dark ? '/assets/icons.svg#i-sun' : '/assets/icons.svg#i-moon');
       themeToggle.setAttribute('aria-pressed', String(dark));
-      themeMetas.forEach(function (m) { m.setAttribute('content', dark ? '#000000' : '#ffffff'); });
+      themeMetas.forEach(function (m) { m.setAttribute('content', dark ? '#000000' : '#eef0f2'); });
       if (persist) {
         try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
         // Shared with every *.mohdshayan.com site, which cannot read this origin's localStorage

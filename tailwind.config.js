@@ -1,5 +1,6 @@
 /** Tailwind config for mohdshayan.com. Compile with `npm run build:css`.
- *  The palette is monochrome; the old gold names now resolve to ink so older markup stays legible. */
+ *  Black, cool greys and silver, with one yellow (--signal in src/site.css) used sparingly; the old gold
+ *  names resolve to ink so older markup stays legible. */
 module.exports = {
   content: ['./index.html', './blog/**/*.html', './philanthropy/**/*.html', './demo/**/*.html', './subscribe/**/*.html', './film/**/*.html', './tools/**/*.html', './assets/tools/*.js', './assets/home.js', './404.html'],
   theme: {
@@ -16,8 +17,8 @@ module.exports = {
         body:    'var(--body)',
         muted:   'var(--muted)',
         faint:   'var(--faint)',
-        ondark:  '#f2f2f2',
-        'ondark-soft': 'rgba(242,242,242,0.66)',
+        ondark:  '#dde1e5',
+        'ondark-soft': 'rgba(221,225,229,0.66)',
         hairline: 'var(--rule)',
         'hairline-soft': 'var(--hairline-soft)',
         'hairline-strong': 'var(--rule-strong)',
