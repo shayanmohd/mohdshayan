@@ -5,12 +5,12 @@
                         <div class="flex items-center justify-between gap-3 min-h-[36px]">
                             <label for="cc-in" class="field-label">Your text</label>
                             <div class="flex items-center gap-4">
-                                <button type="button" class="text-btn" id="cc-sample"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg> Try an example</button>
+                                <button type="button" class="text-btn" id="cc-sample">Try an example</button>
                                 <button type="button" class="text-btn" id="cc-clear" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-trash"></use></svg> Clear</button>
                             </div>
                         </div>
                         <textarea id="cc-in" class="input" rows="8" placeholder="Paste or type the text you want to convert." autocomplete="off"></textarea>
-                        <p class="hint" id="cc-in-stats">0 words · 0 characters</p>
+                        <p class="hint" id="cc-in-stats">0 words, 0 characters</p>
                     </div>
 
                     <fieldset class="field mt-6">
@@ -25,7 +25,7 @@
                         </div>
                         <textarea id="cc-out" class="input" rows="8" readonly spellcheck="false" placeholder="The converted text appears here as you type."></textarea>
                         <div class="flex flex-wrap items-center justify-between gap-3">
-                            <p class="hint" id="cc-out-stats">0 words · 0 characters</p>
+                            <p class="hint" id="cc-out-stats">0 words, 0 characters</p>
                             <div class="flex items-center gap-2">
                                 <button type="button" class="icon-btn" id="cc-download" aria-label="Download as a text file" title="Download .txt"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-download-simple"></use></svg></button>
                                 <button type="button" class="btn-ink btn-sm" id="cc-copy"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-copy"></use></svg> <span data-label>Copy text</span></button>

@@ -64,7 +64,7 @@ function update() {
   $('#ci-head').textContent = m2(r.final);
   $('#ci-head-sub').textContent = `${plan}.`;
 
-  const names = ['Starting amount', 'Contributions', 'Interest'], colours = ['#4b89e6', '#22987a', '#b08a2e'];
+  const names = ['Starting amount', 'Contributions', 'Interest'], colours = ['#4b89e6', '#22987a', '#bdbdbd'];
   const shares = [r.principal, r.contributions, r.interest].map(v => (r.final > 0 ? (v / r.final) * 100 : 0));
   Array.from($('#ci-split').children).forEach((el, k) => { el.style.width = `${shares[k]}%`; el.style.display = shares[k] > 0 ? '' : 'none'; });
   $('#ci-split').setAttribute('aria-label', `Of the final amount, ${names.map((nm, k) => (shares[k] > 0 ? `${nm.toLowerCase()} is ${plain(shares[k], 1)}%` : '')).filter(Boolean).join(', ')}`);
@@ -100,7 +100,7 @@ function update() {
   $('#ci-glance tbody').innerHTML = FREQUENCIES.map(f => {
     const g = compound({ ...i, n: f.n });
     const label = f.label[0].toUpperCase() + f.label.slice(1);
-    return `<tr><td>${label}${f.n === n ? ' <span class="hint">· chosen</span>' : ''}</td><td>${f.n}</td><td>${rate3(g.effectiveRate)}</td><td>${m2(g.interest)}</td><td>${m2(g.final)}</td></tr>`;
+    return `<tr><td>${label}${f.n === n ? ' <span class="hint">(chosen)</span>' : ''}</td><td>${f.n}</td><td>${rate3(g.effectiveRate)}</td><td>${m2(g.interest)}</td><td>${m2(g.final)}</td></tr>`;
   }).join('');
 
   summary = `${plan}: final amount ${m2(r.final)}, of which ${m2(r.deposits)} was deposited and ${m2(r.interest)} is interest. Effective annual rate ${rate3(r.effectiveRate)}. Simple interest would have given ${m2(r.simpleFinal)}.`;

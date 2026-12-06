@@ -97,7 +97,7 @@ function update() {
   iBar.style.width = `${investedShare}%`;
   rBar.style.width = `${100 - investedShare}%`;
   $('#sip-split').setAttribute('aria-label', `Invested ${plain(investedShare, 1)}% and returns ${plain(100 - investedShare, 1)}% of the maturity value`);
-  $('#sip-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Invested ${plain(investedShare, 0)}%</span><span><i style="background:#b08a2e"></i>Returns ${plain(100 - investedShare, 0)}%</span>`;
+  $('#sip-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Invested ${plain(investedShare, 0)}%</span><span><i style="background:#bdbdbd"></i>Returns ${plain(100 - investedShare, 0)}%</span>`;
 
   const rows = [row('Total invested', m0(p.invested)), row('Estimated returns', m0(p.returns), 'good'), row(mode === 'goal' ? 'Target reached' : 'Maturity value', m0(p.value), 'total')];
   if (todays !== null) rows.push(row("In today's money", m0(todays))); // the rate is in the formula below; a longer label squeezes the figure on phones

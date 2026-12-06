@@ -58,7 +58,7 @@ async function generate(announce = false) {
   $('#pw-meter').dataset.level = String(s.level);
   $('#pw-strength').textContent = kind === 'pin'
     ? `${Math.round(bits)} bits. Fine behind an attempt limit; far too short to use as a password.`
-    : `${s.label} · about ${Math.round(bits)} bits. Guessing it would take ${crackTime(bits)} at 100 billion guesses a second.`;
+    : `${s.label}, about ${Math.round(bits)} bits. Guessing it would take ${crackTime(bits)} at 100 billion guesses a second.`;
   if (announce) live.textContent = `New ${kind} generated.`;
 }
 

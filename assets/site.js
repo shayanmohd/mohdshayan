@@ -1,4 +1,4 @@
-// Shared behaviour for every page: theme toggle, mobile drawer, scroll reveal.
+// Shared behaviour for every page: theme toggle, mobile drawer, copy buttons, gallery, blog sort.
 (function () {
   // Theme toggle (light is the designed default; the choice persists in localStorage and a cookie shared with subdomains such as demo.mohdshayan.com)
   var themeToggle = document.getElementById('theme-toggle');
@@ -10,7 +10,7 @@
       else document.documentElement.removeAttribute('data-theme');
       themeIcon.querySelector('use').setAttribute('href', dark ? '/assets/icons.svg#i-sun' : '/assets/icons.svg#i-moon');
       themeToggle.setAttribute('aria-pressed', String(dark));
-      themeMetas.forEach(function (m) { m.setAttribute('content', dark ? '#14120e' : '#faf8f3'); });
+      themeMetas.forEach(function (m) { m.setAttribute('content', dark ? '#000000' : '#ffffff'); });
       if (persist) {
         try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
         // Shared with every *.mohdshayan.com site, which cannot read this origin's localStorage
@@ -33,8 +33,8 @@
   var drawer = document.getElementById('drawer');
   var menuBtn = document.getElementById('menu-btn');
   if (drawer && menuBtn) {
-    var openDrawer = function () { drawer.classList.add('open'); document.body.classList.add('overflow-hidden'); menuBtn.setAttribute('aria-expanded', 'true'); var f = drawer.querySelector('a[href]'); if (f) f.focus(); };
-    var closeDrawer = function () { drawer.classList.remove('open'); document.body.classList.remove('overflow-hidden'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); };
+    var openDrawer = function () { drawer.classList.add('open'); document.body.classList.add('overflow-hidden', 'menu-open'); menuBtn.setAttribute('aria-expanded', 'true'); var f = drawer.querySelector('a[href]'); if (f) f.focus(); };
+    var closeDrawer = function () { drawer.classList.remove('open'); document.body.classList.remove('overflow-hidden', 'menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); };
     menuBtn.addEventListener('click', function () { drawer.classList.contains('open') ? closeDrawer() : openDrawer(); });
     drawer.querySelectorAll('.drawer-link, nav a').forEach(function (el) { el.addEventListener('click', closeDrawer); });
     if (window.matchMedia) window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches && drawer.classList.contains('open')) closeDrawer(); });
@@ -48,25 +48,6 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-  }
-
-  // Scroll reveal (IntersectionObserver, once)
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    // Small blocks reveal once 12% of them is on screen. A block taller than
-    // most of the viewport (an article body on a phone) can never reach 12%,
-    // so it reveals as soon as any of it enters the viewport instead.
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var rootHeight = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
-        var tall = entry.boundingClientRect.height > rootHeight * 0.6;
-        if (tall || entry.intersectionRatio >= 0.12) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: [0, 0.12], rootMargin: '0px 0px -8% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
   // Copy-to-clipboard buttons: data-copy names the input to copy
@@ -147,7 +128,7 @@
             var count = rows.filter(function (r) { return r.dataset.topic === group; }).length;
             var head = document.createElement('li');
             head.className = 'sort-group';
-            head.innerHTML = '<h2 class="eyebrow"></h2><span class="mono-meta text-muted"></span>';
+            head.innerHTML = '<h2></h2><span class="meta"></span>';
             head.firstChild.textContent = group;
             head.lastChild.textContent = count + (count === 1 ? ' essay' : ' essays');
             frag.appendChild(head);

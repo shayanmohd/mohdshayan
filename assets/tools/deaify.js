@@ -41,7 +41,7 @@ let last = { text: '' };
 function render() {
   const source = input.value;
   $('#dx-clear').hidden = !source;
-  $('#dx-in-stats').textContent = `${words(source).toLocaleString('en')} words · ${source.length.toLocaleString('en')} characters`;
+  $('#dx-in-stats').textContent = `${words(source).toLocaleString('en')} words, ${source.length.toLocaleString('en')} characters`;
   if (rewritten !== null && rewrittenFor !== source) { rewritten = null; rewrittenFor = null; }
   $('#dx-ai-note').hidden = rewritten === null;
 

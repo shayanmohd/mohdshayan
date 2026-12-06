@@ -46,13 +46,13 @@
                             <div class="flex items-center justify-between gap-3 min-h-[36px]">
                                 <label for="en-in" class="field-label">Input</label>
                                 <div class="flex items-center gap-4">
-                                    <button type="button" class="text-btn" id="en-sample"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg> Try an example</button>
+                                    <button type="button" class="text-btn" id="en-sample">Try an example</button>
                                     <button type="button" class="text-btn" id="en-clear" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-trash"></use></svg> Clear</button>
                                 </div>
                             </div>
                             <textarea id="en-in" class="input mono" rows="10" placeholder="Paste text to encode, or encoded text to decode." autocomplete="off" spellcheck="false" aria-describedby="en-status"></textarea>
                             <div class="flex flex-wrap items-center justify-between gap-3">
-                                <p class="hint" id="en-in-stats">0 characters · 0 bytes</p>
+                                <p class="hint" id="en-in-stats">0 characters, 0 bytes</p>
                                 <div class="chips" role="group" aria-label="Direction">
                                     <button type="button" class="chip-btn" id="en-encode" aria-pressed="true">Encode</button>
                                     <button type="button" class="chip-btn" id="en-decode" aria-pressed="false">Decode</button>

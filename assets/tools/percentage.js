@@ -43,7 +43,7 @@ const CALCS = {
     run: adjustBy, empty: 'Increased', empty2: 'Decreased',
     view: (a, b, r) => ({
       label: `${fi(a)} increased by ${pi(b)}`, head: f(r.increased), label2: `${fi(a)} decreased by ${pi(b)}`, head2: f(r.decreased),
-      sub: `${pi(b)} of ${fi(r.base)} = ${f(r.amount)} · ${term(a)} + ${term(r.amount, f)} = ${f(r.increased)} · ${term(a)} − ${term(r.amount, f)} = ${f(r.decreased)}`,
+      sub: `${pi(b)} of ${fi(r.base)} = ${f(r.amount)}, ${term(a)} + ${term(r.amount, f)} = ${f(r.increased)}, ${term(a)} − ${term(r.amount, f)} = ${f(r.decreased)}`,
       copy: `${fi(a)} increased by ${pi(b)} = ${f(r.increased)}; decreased by ${pi(b)} = ${f(r.decreased)}`,
     }),
   },

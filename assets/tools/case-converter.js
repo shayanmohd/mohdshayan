@@ -14,7 +14,7 @@ const SAMPLE = 'welcome to the case converter. paste any text, pick a case, and 
 const n0 = n => plain(n, 0, 'USD'); // counts in the visitor's own digit grouping (100,000 characters, or 1,00,000 on an Indian English browser), as the word counter does
 const stats = text => {
   const c = count(text);
-  return `${n0(c.words)} ${c.words === 1 ? 'word' : 'words'} · ${n0(c.characters)} ${c.characters === 1 ? 'character' : 'characters'}`;
+  return `${n0(c.words)} ${c.words === 1 ? 'word' : 'words'}, ${n0(c.characters)} ${c.characters === 1 ? 'character' : 'characters'}`;
 };
 
 // The case tray comes from the lib's list, so the ids, labels and order stay in step

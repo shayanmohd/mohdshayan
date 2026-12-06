@@ -140,7 +140,7 @@ function update() {
   pBar.style.width = `${100 - interestShare}%`;
   iBar.style.width = `${interestShare}%`;
   $('#emi-split').setAttribute('aria-label', `Principal ${plain(100 - interestShare, 1)}% and interest ${plain(interestShare, 1)}% of everything paid`);
-  $('#emi-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Principal ${plain(100 - interestShare, 0)}%</span><span><i style="background:#b08a2e"></i>Interest ${plain(interestShare, 0)}%</span>`;
+  $('#emi-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Principal ${plain(100 - interestShare, 0)}%</span><span><i style="background:#bdbdbd"></i>Interest ${plain(interestShare, 0)}%</span>`;
 
   const row = (dt, dd, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><dt>${dt}</dt><dd>${dd}</dd></div>`;
   const rows = [row('Principal', money(P, cur, 0)), row('Total interest', money(s.totalInterest, cur, 0)), row('Total of payments', money(s.totalPaid, cur, 0), 'total')];

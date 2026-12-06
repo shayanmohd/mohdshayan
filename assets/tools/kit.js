@@ -65,7 +65,7 @@ export const pct = (n, digits = 2) => (Number.isFinite(n) ? `${plain(n, digits, 
 
 /** Fills a <select> with currencies and returns the chosen code. */
 export function fillCurrencySelect(select, chosen = guessCurrency()) {
-  select.innerHTML = CURRENCIES.map(([c, label]) => `<option value="${c}">${c} · ${label}</option>`).join('');
+  select.innerHTML = CURRENCIES.map(([c, label]) => `<option value="${c}">${label} (${c})</option>`).join('');
   select.value = CURRENCIES.some(([c]) => c === chosen) ? chosen : 'INR';
   return select.value;
 }

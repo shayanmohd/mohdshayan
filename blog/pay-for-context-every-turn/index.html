@@ -27,11 +27,11 @@
     <link rel="alternate" type="application/rss+xml" title="Mohd Shayan" href="https://mohdshayan.com/feed.xml">
     <link rel="shortcut icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#faf8f3">
-    <meta name="msapplication-TileColor" content="#faf8f3">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
     <script>(function(){try{var m=document.cookie.match(/(?:^|; )theme=(dark|light)/);var s=m?m[1]:localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+    <link rel="preload" href="/assets/fonts/archivo-normal-62-125-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/newsreader-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
     <script type="application/ld+json">
     {
@@ -63,74 +63,68 @@
     </script>
 </head>
 <body class="bg-paper text-body antialiased">
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PW8CPWM6"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <a href="#main" class="skip-link">Skip to content</a>
-    <header id="nav" class="fixed top-0 inset-x-0 z-50 gilt-top border-b border-hairline nav-glass backdrop-blur-md">
-        <nav class="max-w-content mx-auto px-6 h-16 flex items-center justify-between relative" aria-label="Primary">
-            <a href="/" class="font-display text-ink text-xl tracking-tight" style="font-weight:500;">Mohd Shayan<span class="text-gold-deep">.</span></a>
-            <ul class="hidden lg:flex items-center gap-8">
-                <li><a href="/#about" class="nav-link">About</a></li>
-                <li><a href="/#ventures" class="nav-link">Ventures</a></li>
-                <li><a href="/#impact" class="nav-link">Impact</a></li>
-                <li><a href="/#recognition" class="nav-link">Recognition</a></li>
-                <li><a href="/#publications" class="nav-link">Research</a></li>
-                <li><a href="/#projects" class="nav-link">Work</a></li>
-                <li><a href="/blog/" class="nav-link active" aria-current="page">Blog</a></li>
-                <li><a href="/tools/" class="nav-link">Tools</a></li>
-            </ul>
-            <div class="flex items-center gap-3">
-                <button id="theme-toggle" class="text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Dark mode" aria-pressed="false">
-                    <svg class="icon text-sm" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
+    <header id="nav" class="site-head">
+        <div class="wrap head-row">
+            <a href="/" class="wordmark">Mohd Shayan</a>
+            <nav class="head-nav" aria-label="Primary">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#engine" class="nav-link">Neural engine</a>
+                <a href="/#projects" class="nav-link">Work</a>
+                <a href="/blog/" class="nav-link active" aria-current="page">Writing</a>
+                <a href="/tools/" class="nav-link">Tools</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="head-tools">
+                <button id="theme-toggle" class="icon-btn-round" aria-label="Dark mode" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
                 </button>
-                <a href="/#contact" class="hidden lg:inline-flex btn-ink btn-ink-sm">Let's Talk</a>
-                <button id="menu-btn" class="lg:hidden text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+                <button id="menu-btn" class="icon-btn-round lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
                     <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
             </div>
-            <span id="progress" aria-hidden="true"></span>
-        </nav>
+        </div>
     </header>
-    <div id="drawer" class="fixed inset-x-0 top-[66px] bottom-0 z-40 lg:hidden">
-        <aside class="panel px-7 pt-6 pb-7 flex flex-col" role="dialog" aria-modal="true" aria-label="Navigation">
-            <nav class="flex flex-col">
-                <a href="/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Home</a>
-                <a href="/#about" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">About</a>
-                <a href="/#ventures" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Ventures</a>
-                <a href="/#impact" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Impact</a>
-                <a href="/#recognition" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Recognition</a>
-                <a href="/#publications" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Research</a>
-                <a href="/#projects" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Work</a>
-                <a href="/blog/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Blog</a>
-                <a href="/tools/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Tools</a>
-                <a href="/philanthropy/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Philanthropy</a>
-            </nav>
-            <div class="mt-auto">
-                <a href="/#contact" class="drawer-link btn-ink w-full">Let's Talk</a>
-                <div class="drawer-link flex items-center gap-2 mt-6">
-                    <a href="mailto:contact@mohdshayan.com" class="social" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+    <div id="drawer" class="lg:hidden">
+        <div class="panel" role="dialog" aria-modal="true" aria-label="Navigation">
+            <div class="wrap pt-4 pb-10">
+                <nav class="drawer-nav">
+                    <a href="/" class="drawer-link">Home</a>
+                    <a href="/#about" class="drawer-link">About</a>
+                    <a href="/#engine" class="drawer-link">Neural engine</a>
+                    <a href="/#experience" class="drawer-link">Experience</a>
+                    <a href="/#ventures" class="drawer-link">Ventures</a>
+                    <a href="/#projects" class="drawer-link">Work</a>
+                    <a href="/blog/" class="drawer-link">Writing</a>
+                    <a href="/tools/" class="drawer-link">Tools</a>
+                    <a href="/philanthropy/" class="drawer-link">Philanthropy</a>
+                    <a href="/#contact" class="drawer-link">Contact</a>
+                </nav>
+                <p class="links mt-8">
+                    <a href="mailto:contact@mohdshayan.com" class="link drawer-link">Email</a>
+                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">LinkedIn</a>
+                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">GitHub</a>
+                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="link drawer-link">Instagram</a>
+                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="link drawer-link">X</a>
+                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="link drawer-link">Reddit</a>
+                </p>
             </div>
-        </aside>
+        </div>
     </div>
     <main id="main">
         <article>
-        <section class="page-head pb-8">
-            <div class="max-w-content mx-auto px-6">
-                <p class="mono-meta text-muted reveal">18 September 2026 <span class="mx-2">·</span> 5 min read</p>
-                <h1 class="h2 mt-3 balance reveal">You pay for the context every turn</h1>
-                <p class="lead mt-5 max-w-2xl reveal d1">In a retrieval chat the bill is input tokens: every turn resends the prompt, passages and history while the model writes a few hundred back. One ratio shows where the cost is.</p>
+        <section class="page-head pb-10">
+            <div class="wrap">
+                <p class="meta"><time datetime="2026-09-18">18 September 2026</time>, 5 minute read, filed under LLM Engineering</p>
+                <h1 class="h2 mt-4 max-w-5xl balance">You pay for the context every turn</h1>
+                <p class="lead mt-6 max-w-3xl">In a retrieval chat the bill is input tokens: every turn resends the prompt, passages and history while the model writes a few hundred back. One ratio shows where the cost is.</p>
             </div>
         </section>
-            <div class="max-w-content mx-auto px-6 pb-24">
+            <div class="wrap pb-24">
                 <div class="post-layout">
                 <div class="min-w-0">
                 <div class="prose">
@@ -226,92 +220,52 @@
 <p>So the review starts the same way each time. Pull the usage counts, divide input by output over a session, and look at the number. If it is near five, the model&#39;s answers are the cost and the conversation is about which model. If it is in the tens, the context is the cost, and the conversation is about three things in order: what is in the history, where the passages sit, and whether the prefix is stable enough to cache. The provider&#39;s discount is real, and it applies only to the part of the prompt you were disciplined enough to keep the same.</p>
 
                 </div>
-                <div class="flex flex-wrap gap-2 mt-10 reveal"><span class="tag-chip">Cost</span><span class="tag-chip">Prompt Caching</span><span class="tag-chip">RAG</span></div>
-                <div class="border-t border-hairline mt-12 pt-8 flex flex-wrap items-center justify-between gap-4 reveal">
-                    <a href="/blog/" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap"><svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-left"></use></svg> All writing</a>
-                    <p class="mono-meta text-muted">Written by Mohd Shayan</p>
+                <p class="meta mt-12">Tagged Cost, Prompt Caching, RAG</p>
+                <div class="border-t border-hairline mt-6 pt-6 flex flex-wrap items-center justify-between gap-4">
+                    <p class="links"><a href="/blog/" class="link">All writing</a></p>
+                    <p class="meta">Written by Mohd Shayan</p>
                 </div>
                 </div>
                 <aside class="post-aside hidden lg:block" aria-label="About the author">
                     <div class="post-aside-inner">
-                        <div class="plate p-6 reveal">
-                            <img src="/assets/avatar-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 rounded-full object-cover bg-cream">
-                            <p class="font-display text-ink text-xl mt-4" style="font-weight:500;">Mohd Shayan</p>
-                            <p class="mono-meta text-muted mt-1">Product Engineer, AI Entrepreneur &amp; Philanthropist</p>
-                            <p class="text-body text-sm leading-relaxed mt-4">Founder &amp; CEO of <strong class="text-ink">SocialSure Private Limited</strong>, an AI-first company, building intelligent products and channeling that work into opportunity for children in need.</p>
-                            <a href="/#about" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm mt-4 whitespace-nowrap">More about me <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
-                            <div class="flex justify-between mt-5">
-                    <a href="mailto:contact@mohdshayan.com" class="social" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                            </div>
-                        </div>
+                        <img src="/assets/avatar-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async" class="w-14 h-14 rounded-full object-cover bg-panel grayscale">
+                        <p class="card-title mt-4">Mohd Shayan</p>
+                        <p class="text-body mt-2">Product engineer in New Delhi, and founder and CEO of <a href="/#ventures" class="link">SocialSure Private Limited</a>, an AI-first company.</p>
+                        <p class="links mt-4"><a href="/#about" class="link">About him</a><a href="/subscribe/" class="link">Subscribe</a></p>
                     </div>
                 </aside>
                 </div>
-            <div class="plate p-8 md:p-10 mt-16 reveal">
-                <h2 class="h3-serif" style="font-weight:500;">Get new posts by email</h2>
-                <p class="text-body mt-2 max-w-xl">Occasional essays on engineering, AI, and building for the people technology leaves behind.</p>
+            <div class="mt-20 pt-10 border-t border-hairline">
+                <h2 class="h3">Get new posts by email</h2>
+                <p class="text-body mt-2 max-w-xl">Occasional essays on engineering, AI, and building for people technology leaves out.</p>
                 <form class="subscribe flex flex-col sm:flex-row gap-3 mt-6 max-w-md" action="https://api.follow.it/subscription-form/OXc0eEZBSU9VTkI0cmI3WEI0cEtmU3FMcXVEclJEdHcwYnZGeTI4UmNWL3NZckpiK1FOTXgrQ0VNT09rS29ieks3bkxnTC9UeFFEQVdjRFFKbWFKNG1wNUhFQnBVZnVqT2FNbGxSSnRMT1Q3OW9yTUhQYVJNTXpxdzlvOGFYaHN8TmtrMnZyaE5OVnBmRi8xNlo5Qmd6bTZqOWlRbmF6cnNWeXYxNW0vS1FhZz0=/8" method="post" target="_blank" rel="noopener">
                     <label for="nl-email" class="sr-only">Email address</label>
                     <input type="email" name="email" id="nl-email" placeholder="you@example.com" required autocomplete="email">
                     <button type="submit" class="btn-ink shrink-0">Subscribe</button>
                 </form>
-                <p class="mono-meta text-muted mt-3">One email per new post. Unsubscribe any time.</p>
-                <a href="/subscribe/" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm mt-5 whitespace-nowrap"><svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-rss"></use></svg> Subscribe with RSS</a>
+                <p class="meta mt-3">One email per new post. Unsubscribe any time.</p>
+                <p class="links mt-5"><a href="/subscribe/" class="link">Or follow the RSS feed</a></p>
             </div>
             </div>
         </article>
     </main>
-    <footer class="bg-dark-3 border-t border-white/[0.08]">
-        <div class="max-w-content mx-auto px-6 py-14 grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+    <footer class="site-foot">
+        <div class="wrap foot-grid">
             <div>
-                <a href="/" class="font-display text-2xl" style="color:#f5f2ea; font-weight:400;">Mohd Shayan<span class="text-gold-bright">.</span></a>
-                <p class="text-sm mt-3 max-w-xs leading-relaxed" style="color:rgba(245,242,234,0.55);">Product Engineer, AI Entrepreneur &amp; Philanthropist. Building technology with purpose.</p>
-                <div class="flex gap-3 mt-6">
-                    <a href="mailto:contact@mohdshayan.com" class="social social-dark" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+                <a href="/" class="wordmark" style="color:var(--ink)">Mohd Shayan</a>
+                <p class="meta">© 2026 Mohd Shayan, FRSA FRGS</p>
             </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Explore</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="/#about" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">About</a></li>
-                    <li><a href="/#ventures" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Ventures</a></li>
-                    <li><a href="/#impact" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Impact</a></li>
-                    <li><a href="/#recognition" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Recognition</a></li>
-                    <li><a href="/#publications" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Research</a></li>
-                    <li><a href="/#projects" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Work</a></li>
-                    <li><a href="/blog/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Blog</a></li>
-                    <li><a href="/tools/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Free tools</a></li>
-                    <li><a href="/philanthropy/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Philanthropy</a></li>
-                    <li><a href="https://demo.mohdshayan.com/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Demos</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Connect</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="mailto:contact@mohdshayan.com" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">contact@mohdshayan.com</a></li>
-                    <li><a href="tel:+918920038741" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">+91 89200 38741</a></li>
-                    <li><a href="/uploads/resume.pdf" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);" download>Download Résumé</a></li>
-                    <li><a href="/subscribe/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Subscribe</a></li>
-                </ul>
-            </div>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="/blog/">Writing</a>
+                <a href="/tools/">Free tools</a>
+                <a href="/philanthropy/">Philanthropy</a>
+                <a href="/film/">Film</a>
+                <a href="https://demo.mohdshayan.com/">Demos</a>
+                <a href="/subscribe/">Subscribe</a>
+                <a href="mailto:contact@mohdshayan.com">Email</a>
+                <a href="/uploads/resume.pdf" download>Résumé</a>
+            </nav>
         </div>
-        <div class="border-t border-white/[0.08]">
-            <div class="max-w-content mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs" style="color:rgba(245,242,234,0.4);">
-                <span>© 2026 Mohd Shayan, FRSA FRGS. All rights reserved.</span>
-                <span>mohdshayan.com</span>
-            </div>
-        </div>
-        <div class="gilt-edge" aria-hidden="true"></div>
     </footer>
     <script src="/assets/site.js" defer></script>
 </body>

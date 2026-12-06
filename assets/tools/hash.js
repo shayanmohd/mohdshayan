@@ -43,7 +43,7 @@ async function hashSource() {
   if (controller) controller.abort();
   controller = new AbortController();
   const bytes = file ? null : utf8(input.value);
-  const label = file ? `${file.name} · ${formatBytes(file.size)}` : `Text · ${plain(bytes.length, 0)} bytes as UTF-8`;
+  const label = file ? `${file.name}, ${formatBytes(file.size)}` : `Text, ${plain(bytes.length, 0)} bytes as UTF-8`;
   status.className = 'status-line';
   try {
     let data = bytes;
@@ -73,14 +73,14 @@ const hashSoon = debounce(hashSource, 80);
 
 function updateStats() {
   const s = textStats(input.value);
-  $('#hx-in-stats').textContent = `${plain(s.bytes, 0)} ${s.bytes === 1 ? 'byte' : 'bytes'} · ${plain(s.characters, 0)} ${s.characters === 1 ? 'character' : 'characters'}`;
+  $('#hx-in-stats').textContent = `${plain(s.bytes, 0)} ${s.bytes === 1 ? 'byte' : 'bytes'}, ${plain(s.characters, 0)} ${s.characters === 1 ? 'character' : 'characters'}`;
   $('#hx-clear').hidden = !input.value;
 }
 function setFile(f) {
   if (!f) return;
   file = f;
   fileInput.value = ''; // the File object is kept in `file`, so choosing the same file again still fires change
-  $('#hx-file-name').textContent = `${f.name} · ${formatBytes(f.size)}`;
+  $('#hx-file-name').textContent = `${f.name}, ${formatBytes(f.size)}`;
   $('#hx-file-info').hidden = false;
   hashSource();
 }

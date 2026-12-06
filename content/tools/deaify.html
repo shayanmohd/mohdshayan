@@ -33,12 +33,12 @@
                             <div class="flex items-center justify-between gap-3 min-h-[36px]">
                                 <label for="dx-in" class="field-label">Your text</label>
                                 <div class="flex items-center gap-4">
-                                    <button type="button" class="text-btn" id="dx-sample"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg> Try an example</button>
+                                    <button type="button" class="text-btn" id="dx-sample">Try an example</button>
                                     <button type="button" class="text-btn" id="dx-clear" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-trash"></use></svg> Clear</button>
                                 </div>
                             </div>
                             <textarea id="dx-in" class="input" rows="14" placeholder="Paste or type the text you want to clean." autocomplete="off"></textarea>
-                            <p class="hint" id="dx-in-stats">0 words · 0 characters</p>
+                            <p class="hint" id="dx-in-stats">0 words, 0 characters</p>
                         </div>
                         <div class="field">
                             <div class="flex items-center justify-between gap-3 min-h-[36px]">
@@ -48,7 +48,7 @@
                                     <label><input type="radio" name="view" value="diff"><span>Changes</span></label>
                                 </div>
                             </div>
-                            <p id="dx-ai-note" class="status-line ok flex items-center gap-2" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg> <span>Showing the AI rewrite, cleaned with your settings.</span> <button type="button" class="text-btn" id="dx-ai-undo">Show the on-device result</button></p>
+                            <p id="dx-ai-note" class="status-line ok flex items-center gap-2" hidden><span>Showing the AI rewrite, cleaned with your settings.</span> <button type="button" class="text-btn" id="dx-ai-undo">Show the on-device result</button></p>
                             <div id="dx-out" class="text-out" tabindex="0" role="region" aria-labelledby="dx-out-label"><span class="placeholder">Your cleaned text appears here as you type.</span></div>
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div class="count-chips" id="dx-counts" aria-label="Changes by type"></div>
@@ -65,7 +65,6 @@
                 <details class="tool-panel disclosure mt-6" id="dx-ai">
                     <summary>
                         <span class="flex items-center gap-3">
-                            <span class="icon-sq wash shrink-0"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg></span>
                             <span>
                                 <span class="card-title block">Rewrite it with AI, using your own key</span>
                                 <span class="text-body text-sm">Optional. For a genuine rewrite rather than a cleanup, with Claude or GPT.</span>
@@ -102,7 +101,7 @@
                                 <p class="flex items-start gap-2 mt-3"><svg class="icon text-gold-deep mt-1 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg><span>The key is kept only in this browser's storage, readable by this page. Use a key with a spending limit that you can revoke.</span></p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3">
-                                <button type="button" class="btn-ink" id="dx-rewrite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"></use></svg> Rewrite my text</button>
+                                <button type="button" class="btn-ink" id="dx-rewrite">Rewrite my text</button>
                                 <button type="button" class="btn-ghost" id="dx-cancel" hidden>Cancel</button>
                                 <button type="button" class="text-btn" id="dx-forget">Forget saved key</button>
                             </div>

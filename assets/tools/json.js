@@ -21,7 +21,7 @@ function setStatus(text, kind = '') { status.className = `status-line${kind ? ` 
 function inputStats() {
   const text = input.value;
   $('#js-clear').hidden = !text;
-  $('#js-in-stats').textContent = `${bytes(utf8Bytes(text))} · ${lines(countLines(text))}`;
+  $('#js-in-stats').textContent = `${bytes(utf8Bytes(text))}, ${lines(countLines(text))}`;
 }
 const PREVIEW = 200000; // characters shown in the result box: a 10 MB result would take the browser seconds to lay out
 const MAX_RESULT = 100000000; // characters. Past this a result needs hundreds of megabytes (10,000 nested arrays at 4 spaces make 400 MB), so the page refuses it rather than run out of memory
@@ -29,8 +29,8 @@ let result = ''; // the whole result, which Copy and Download use
 function showOutput(text) {
   result = text;
   out.value = text.length > PREVIEW ? text.slice(0, PREVIEW) : text;
-  const cut = text.length > PREVIEW ? ` · showing the first ${count(PREVIEW)} characters` : '';
-  $('#js-out-stats').textContent = text ? `${bytes(utf8Bytes(text))} · ${lines(countLines(text))}${cut}` : '';
+  const cut = text.length > PREVIEW ? `, showing the first ${count(PREVIEW)} characters` : '';
+  $('#js-out-stats').textContent = text ? `${bytes(utf8Bytes(text))}, ${lines(countLines(text))}${cut}` : '';
   $('#js-copy').disabled = $('#js-download').disabled = !text;
 }
 function clearError() { errorBox.innerHTML = ''; input.removeAttribute('aria-invalid'); }

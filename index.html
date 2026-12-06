@@ -291,8 +291,8 @@
     <link rel="alternate" type="application/rss+xml" title="Mohd Shayan" href="https://mohdshayan.com/feed.xml">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#faf8f3">
-    <meta name="msapplication-TileColor" content="#faf8f3">
+    <meta name="theme-color" content="#000000">
+    <meta name="msapplication-TileColor" content="#000000">
 
     <!-- Apply saved theme before first paint (avoids light flash for dark-mode visitors) -->
     <script>
@@ -316,15 +316,13 @@
 
 
     <!-- Preconnect & Fonts -->
-    <link rel="preload" href="/assets/fonts/newsreader-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/portrait-hero-720.webp" as="image" type="image/webp" imagesrcset="/assets/portrait-hero-720.webp 720w, /assets/portrait-hero-1100.webp 1100w" imagesizes="(min-width: 1024px) 352px, (min-width: 640px) 288px, 256px">
+    <link rel="preload" href="/assets/fonts/archivo-normal-62-125-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/hero/shayan-a-1400.webp" as="image" type="image/webp" imagesrcset="/assets/hero/shayan-a-800.webp 522w, /assets/hero/shayan-a-1400.webp 913w" imagesizes="(max-width: 639px) 72svh, 84svh">
 
 
     <!-- Compiled stylesheet (npm run build:css) -->
     <link rel="stylesheet" href="/assets/site.css">
 
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 </head>
 <body class="bg-paper text-body antialiased">
     <!-- Google Tag Manager (noscript) -->
@@ -334,1054 +332,465 @@
 
     <a href="#main" class="skip-link">Skip to content</a>
 
-    <!-- ============ NAV ============ -->
-    <header id="nav" class="fixed top-0 inset-x-0 z-50 gilt-top border-b border-hairline nav-glass backdrop-blur-md">
-        <nav class="max-w-content mx-auto px-6 h-16 flex items-center justify-between relative" aria-label="Primary">
-            <a href="#home" class="font-display text-ink text-xl tracking-tight" style="font-weight:500;">Mohd Shayan<span class="text-gold-deep">.</span></a>
-
-            <ul class="hidden lg:flex items-center gap-8">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#ventures" class="nav-link">Ventures</a></li>
-                <li><a href="#impact" class="nav-link">Impact</a></li>
-                <li><a href="#recognition" class="nav-link">Recognition</a></li>
-                <li><a href="#publications" class="nav-link">Research</a></li>
-                <li><a href="#projects" class="nav-link">Work</a></li>
-                <li><a href="/blog/" class="nav-link">Blog</a></li>
-                <li><a href="/tools/" class="nav-link">Tools</a></li>
-            </ul>
-
-            <div class="flex items-center gap-3">
-                <button id="theme-toggle" class="text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Dark mode" aria-pressed="false">
-                    <svg class="icon text-sm" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
+    <!-- ============ HEADER (transparent over the stage, solid once the stage scrolls away) ============ -->
+    <header id="nav" class="site-head over-stage">
+        <div class="wrap head-row">
+            <a href="#home" class="wordmark">Mohd Shayan</a>
+            <nav class="head-nav" aria-label="Primary">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#engine" class="nav-link">Neural engine</a>
+                <a href="#projects" class="nav-link">Work</a>
+                <a href="/blog/" class="nav-link">Writing</a>
+                <a href="/tools/" class="nav-link">Tools</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="head-tools">
+                <button id="theme-toggle" class="icon-btn-round" aria-label="Dark mode" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
                 </button>
-                <a href="#contact" class="hidden lg:inline-flex btn-ink btn-ink-sm">Let's Talk</a>
-                <button id="menu-btn" class="lg:hidden text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+                <button id="menu-btn" class="icon-btn-round lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
                     <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
             </div>
-            <span id="progress" aria-hidden="true"></span>
-        </nav>
+        </div>
     </header>
 
-    <!-- Mobile drawer -->
-    <div id="drawer" class="fixed inset-x-0 top-[66px] bottom-0 z-40 lg:hidden">
-        <aside class="panel px-7 pt-6 pb-7 flex flex-col" role="dialog" aria-modal="true" aria-label="Navigation">
-            <nav class="flex flex-col">
-                <a href="#home" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Home</a>
-                <a href="#about" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">About</a>
-                <a href="#ventures" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Ventures</a>
-                <a href="#impact" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Impact</a>
-                <a href="#recognition" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Recognition</a>
-                <a href="#publications" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Research</a>
-                <a href="#projects" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Work</a>
-                <a href="/blog/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Blog</a>
-                <a href="/tools/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Tools</a>
-                <a href="/philanthropy/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Philanthropy</a>
-            </nav>
-            <div class="mt-auto">
-                <a href="#contact" class="drawer-link btn-ink w-full">Let's Talk</a>
-                <div class="drawer-link flex items-center gap-2 mt-6">
-                    <a href="mailto:contact@mohdshayan.com" class="social" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+    <!-- Mobile menu -->
+    <div id="drawer" class="lg:hidden">
+        <div class="panel" role="dialog" aria-modal="true" aria-label="Navigation">
+            <div class="wrap pt-4 pb-10">
+                <nav class="drawer-nav">
+                    <a href="#home" class="drawer-link">Home</a>
+                    <a href="#about" class="drawer-link">About</a>
+                    <a href="#engine" class="drawer-link">Neural engine</a>
+                    <a href="#experience" class="drawer-link">Experience</a>
+                    <a href="#ventures" class="drawer-link">Ventures</a>
+                    <a href="#impact" class="drawer-link">Philanthropy</a>
+                    <a href="#recognition" class="drawer-link">Fellowships</a>
+                    <a href="#publications" class="drawer-link">Research</a>
+                    <a href="#projects" class="drawer-link">Work</a>
+                    <a href="/blog/" class="drawer-link">Writing</a>
+                    <a href="/tools/" class="drawer-link">Tools</a>
+                    <a href="#contact" class="drawer-link">Contact</a>
+                </nav>
+                <p class="links mt-8">
+                    <a href="mailto:contact@mohdshayan.com" class="link drawer-link">Email</a>
+                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">LinkedIn</a>
+                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">GitHub</a>
+                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="link drawer-link">Instagram</a>
+                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="link drawer-link">X</a>
+                </p>
             </div>
-        </aside>
+        </div>
     </div>
 
     <main id="main">
-    <!-- ============ HERO ============ -->
-    <section id="home" class="hero-ambient relative overflow-hidden pt-36 pb-16 md:pt-40 md:pb-20">
-        <div class="max-w-content mx-auto px-6 grid lg:grid-cols-[7fr_5fr] gap-12 lg:gap-12 items-center">
-            <!-- Text -->
-            <div>
-                <span class="eyebrow eyebrow-list"><span>Product Engineer</span> <span>AI Entrepreneur</span> <span>Philanthropist</span></span>
-                <h1 class="h-display mt-6 balance">Mohd Shayan<span class="text-gold-deep">.</span></h1>
-                <p class="lead mt-7 max-w-2xl">
-                    Founder &amp; CEO of <strong class="text-ink">SocialSure Private Limited</strong>, an AI-first company, building intelligent products and channeling that work into opportunity for children in need.
-                </p>
-
-                <!-- CTAs -->
-                <div class="mt-9 flex flex-wrap gap-3">
-                    <a href="#projects" class="btn-ghost">
-                        View Work <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-right"></use></svg></span>
-                    </a>
-                </div>
-
+    <!-- ============ STAGE ============
+         One word set edge to edge, the figure standing in front of it, one key light from above and left.
+         Moving a pointer over the figure wipes through to the second portrait (assets/home.js). -->
+    <section id="home" class="stage" aria-label="Introduction">
+        <div class="stage-light" aria-hidden="true"></div>
+        <h1 class="hero-name"><span class="hero-first">Mohd</span> <span class="hero-last">Shayan</span></h1>
+        <figure class="hero-figure" id="hero-figure">
+            <img src="/assets/hero/shayan-a-1400.webp" srcset="/assets/hero/shayan-a-800.webp 522w, /assets/hero/shayan-a-1400.webp 913w" sizes="(max-width: 639px) 72svh, 84svh"
+                 alt="Mohd Shayan in a black denim jacket, hands in his pockets" width="913" height="1400" fetchpriority="high" decoding="async" id="hero-img">
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        </figure>
+        <dl class="hero-spec hero-spec-l">
+            <div><dt>Based in</dt><dd>New Delhi, India</dd></div>
+            <div><dt>Building</dt><dd>SocialSure Private Limited</dd></div>
+        </dl>
+        <dl class="hero-spec hero-spec-r">
+            <div><dt>Studied</dt><dd>Mathematics and Computing, DTU</dd></div>
+            <div><dt>Fellow of</dt><dd>The RSA and the RGS</dd></div>
+        </dl>
+        <div class="dock">
+            <div class="dock-faces" role="group" aria-label="Portrait">
+                <button type="button" class="dock-face" data-face="0" aria-pressed="true" aria-label="Portrait in a denim jacket"><img src="/assets/hero/face-a.webp" alt="" width="96" height="96"></button>
+                <button type="button" class="dock-face" data-face="1" aria-pressed="false" aria-label="Portrait in sunglasses"><img src="/assets/hero/face-b.webp" alt="" width="96" height="96"></button>
             </div>
-
-            <!-- Portrait: mounted print -->
-            <div class="justify-self-center lg:justify-self-end">
-                <figure class="w-64 sm:w-72 lg:w-[22rem]">
-                    <div class="print-frame">
-                        <div class="print-mat">
-                            <img src="/assets/portrait-hero-720.webp" srcset="/assets/portrait-hero-720.webp 720w, /assets/portrait-hero-1100.webp 1100w" sizes="(min-width: 1024px) 352px, (min-width: 640px) 288px, 256px"
-                                 alt="Portrait of Mohd Shayan"
-                                 width="720" height="900" fetchpriority="high" decoding="async"
-                                 class="w-full aspect-[4/5] object-cover object-center bg-cream">
-                        </div>
-                    </div>
-                </figure>
-            </div>
+            <a href="#projects" class="dock-link">Work</a>
+            <a href="mailto:contact@mohdshayan.com" class="dock-link primary">Email me</a>
         </div>
     </section>
-
-    <!-- Credentials strip -->
-    <div class="max-w-content mx-auto px-6">
-        <div class="border-y border-hairline py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5 reveal">
-            <p class="text-muted text-[0.9375rem]">Engineer at heart, entrepreneur by drive, philanthropist by conviction.</p>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <div class="flex items-center gap-2">
-                    <span class="chip-pill"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-medal"></use></svg> FRSA</span>
-                    <span class="chip-pill"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-globe-hemisphere-west"></use></svg> FRGS</span>
-                </div>
-                <span class="hidden sm:block h-5 w-px bg-hairline"></span>
-                <div class="flex flex-wrap items-center gap-2">
-                    <a href="mailto:contact@mohdshayan.com" class="social" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- ============ ABOUT ============ -->
-    <section id="about" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <div class="max-w-2xl reveal">
-                <h2 class="h2 balance">Engineering, Enterprise &amp; <span class="text-gold-deep">Empathy</span></h2>
-                <p class="lead mt-5">An engineer who became a founder, and a founder who builds for the people technology too often leaves behind.</p>
-            </div>
-
-            <div class="mt-12">
-                <!-- Bio plate -->
-                <div class="reveal d1">
-                    <div class="lg:columns-2 lg:gap-14">
-                        <p class="drop-cap leading-[1.65] text-[1.03125rem] mb-5">
-                            Mohd Shayan is a <strong class="text-ink">product engineer</strong> and Mathematics &amp; Computing graduate from Delhi Technological University who turned a love of building into an enterprise. As founder of <span class="text-gold-deep font-[550]">SocialSure Private Limited</span>, he leads an AI-first company shaping the next generation of intelligent products.
-                        </p>
-                        <p class="leading-[1.65] text-[1.03125rem] mb-5">
-                            But code is only half the story. He is a committed <strong class="text-ink">philanthropist</strong>, directing time and resources toward children in need, from education and nutrition to access to technology. He believes progress is hollow unless it reaches the people who need it most.
-                        </p>
-                        <p class="leading-[1.65] text-[1.03125rem]">
-                            That conviction is recognised in his fellowships of the <strong class="text-ink">Royal Society of Arts (FRSA)</strong> and the <strong class="text-ink">Royal Geographical Society (FRGS)</strong>, two communities devoted to social progress, ideas, and a deeper understanding of the world.
-                        </p>
-                    </div>
+    <section id="about" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">About</h2>
+            <div class="sec-body">
+                <p class="lead measure">Mohd Shayan is a product engineer in New Delhi and the founder and CEO of SocialSure Private Limited, an AI-first company.</p>
+                <div class="copy">
+                    <p>He studied Mathematics and Computing at Delhi Technological University. At SocialSure he sets the product direction and leads engineering, and through CustomGlide, the company's software services brand, he takes on contract work for enterprise clients in Malaysia, Canada and the UAE.</p>
+                    <p>He gives time and money to work that helps children in need, from schooling and meals to devices and internet access, and he is a Fellow of the Royal Society of Arts and of the Royal Geographical Society.</p>
                 </div>
-            </div>
-
-            <!-- Ledger stat strip -->
-            <div class="grid grid-cols-3 divide-x divide-hairline border-y border-hairline mt-12 reveal">
-                <div class="py-8 px-4 sm:px-8">
-                    <div class="stat-num">AI</div>
-                    <div class="stat-cap mt-3">First Company</div>
-                </div>
-                <div class="py-8 px-4 sm:px-8">
-                    <div class="stat-num">FRSA</div>
-                    <div class="stat-cap mt-3">RSA Fellow</div>
-                </div>
-                <div class="py-8 px-4 sm:px-8">
-                    <div class="stat-num">FRGS</div>
-                    <div class="stat-cap mt-3">RGS Fellow</div>
-                </div>
-            </div>
-
-            <!-- What he does -->
-            <div class="ruled-grid sm:grid-cols-2 mt-12 reveal">
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-code"></use></svg></div>
-                    <h3 class="card-title mb-2"><span class="sweep-target">Product Engineering</span></h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">Shipping end-to-end products, from architecture and AI models to the last pixel of the experience.</p>
-                </div>
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-rocket-launch"></use></svg></div>
-                    <h3 class="card-title mb-2"><span class="sweep-target">AI Entrepreneurship</span></h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">Founding and leading SocialSure Private Limited, building an AI-first company from the ground up.</p>
-                </div>
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-hand-heart"></use></svg></div>
-                    <h3 class="card-title mb-2"><span class="sweep-target">Philanthropy</span></h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">Supporting children in need with education, nutrition, and access to technology and opportunity.</p>
-                </div>
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-medal"></use></svg></div>
-                    <h3 class="card-title mb-2"><span class="sweep-target">Fellowships</span></h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">Fellow of the Royal Society of Arts (FRSA) and the Royal Geographical Society (FRGS).</p>
-                </div>
+                <dl class="rows" id="skills" style="margin-top:3rem">
+                    <div><dt>AI and machine learning</dt><dd>TensorFlow, PyTorch, scikit-learn, OpenAI, LangChain, Hugging Face</dd></div>
+                    <div><dt>Web3</dt><dd>Solidity, Ethers.js, Hardhat, Web3.js, IPFS, Foundry</dd></div>
+                    <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, Tailwind, Vue.js, Three.js</dd></div>
+                    <div><dt>Backend and DevOps</dt><dd>Node.js, Python, Docker, AWS, PostgreSQL, MongoDB</dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Skills &amp; <span class="text-gold-deep">Technologies</span></h2>
-                <p class="lead mt-5">A comprehensive toolkit for building modern, scalable, intelligent applications.</p>
-            </div>
-
-            <!-- Typeset index -->
-            <div class="mt-12 border-t border-hairline">
-                <div class="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4 py-7 border-b border-hairline reveal d1">
-                    <div class="idx" data-num="01">
-                        <h3 class="card-title">AI / ML</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5 content-start">
-                        <span class="tag-mono">TensorFlow</span><span class="tag-mono">PyTorch</span><span class="tag-mono">Scikit-learn</span>
-                        <span class="tag-mono">OpenAI</span><span class="tag-mono">LangChain</span><span class="tag-mono">HuggingFace</span>
-                    </div>
-                </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4 py-7 border-b border-hairline reveal d2">
-                    <div class="idx" data-num="02">
-                        <h3 class="card-title">Web3</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5 content-start">
-                        <span class="tag-mono">Solidity</span><span class="tag-mono">Ethers.js</span><span class="tag-mono">Hardhat</span>
-                        <span class="tag-mono">Web3.js</span><span class="tag-mono">IPFS</span><span class="tag-mono">Foundry</span>
-                    </div>
-                </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4 py-7 border-b border-hairline reveal d3">
-                    <div class="idx" data-num="03">
-                        <h3 class="card-title">Frontend</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5 content-start">
-                        <span class="tag-mono">React</span><span class="tag-mono">Next.js</span><span class="tag-mono">TypeScript</span>
-                        <span class="tag-mono">Tailwind</span><span class="tag-mono">Vue.js</span><span class="tag-mono">Three.js</span>
+    <!-- ============ NEURAL ENGINE: a small network benchmarked live on the visitor's device ============ -->
+    <section id="engine" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Neural engine</h2>
+            <div class="sec-body">
+                <p class="lead measure">A small neural network is reading handwritten digits on your device while you look at this, and the panel below tracks how fast it goes.</p>
+                <div class="engine" id="engine-panel">
+                    <canvas class="tunnel" id="engine-tunnel" aria-hidden="true"></canvas>
+                    <div class="engine-hud">
+                        <div class="engine-top">
+                            <div>
+                                <div class="engine-rate" id="engine-rate">0</div>
+                                <div class="engine-unit">digits read per second</div>
+                            </div>
+                            <div class="engine-latest" id="engine-latest">Last digit read<b>&nbsp;</b></div>
+                        </div>
+                        <div class="engine-bottom">
+                            <svg class="engine-spark" id="engine-spark" viewBox="0 0 176 40" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" d=""/></svg>
+                            <div class="engine-controls">
+                                <div class="seg-dark" role="group" aria-label="Run the network on">
+                                    <button type="button" data-engine="cpu" aria-pressed="true">CPU</button>
+                                    <button type="button" data-engine="gpu" aria-pressed="false">GPU</button>
+                                </div>
+                                <button type="button" class="engine-btn" id="engine-toggle">Pause</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4 py-7 border-b border-hairline reveal d4">
-                    <div class="idx" data-num="04">
-                        <h3 class="card-title">Backend &amp; DevOps</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5 content-start">
-                        <span class="tag-mono">Node.js</span><span class="tag-mono">Python</span><span class="tag-mono">Docker</span>
-                        <span class="tag-mono">AWS</span><span class="tag-mono">PostgreSQL</span><span class="tag-mono">MongoDB</span>
-                    </div>
-                </div>
+                <dl class="rows engine-facts">
+                    <div><dt>Running on</dt><dd id="engine-device">Starts when this section is on screen</dd></div>
+                    <div><dt>Time per digit</dt><dd id="engine-lat" class="num">Not measured yet</dd></div>
+                    <div><dt>Digits read</dt><dd id="engine-total" class="num">0</dd></div>
+                    <div><dt>Accuracy</dt><dd id="engine-acc" class="num">Not measured yet</dd></div>
+                    <div><dt>The network</dt><dd>A multilayer perceptron with layers of 64, 256, 256 and 10 units: 85,002 weights, stored as 8-bit integers, trained on the scikit-learn digits set</dd></div>
+                    <div><dt>The test</dt><dd>360 handwritten digits, 8 by 8 pixels, that it never saw in training. Each one flying past is a digit it has just read; a light square marks a wrong answer.</dd></div>
+                </dl>
+                <p class="engine-note" id="engine-note">It all runs in this tab. Nothing is uploaded, and it pauses when you scroll away.</p>
             </div>
         </div>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section id="experience" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Experience &amp; <span class="text-gold-deep">Education</span></h2>
-            </div>
-
-            <!-- Ledger timeline -->
-            <ol class="mt-12 border-t border-hairline">
-                <li class="exp-row grid md:grid-cols-[200px_1fr] gap-x-10 py-9 border-b border-hairline reveal">
-                    <div class="mono-meta text-muted uppercase pt-1.5 mb-4 md:mb-0">Current</div>
-                    <div class="exp-content">
-                        <span class="t-node" aria-hidden="true"></span>
-                        <h3 class="h3-serif" style="font-weight:500;">Founder &amp; CEO</h3>
-                        <p class="text-gold-deep text-[0.9375rem] font-[550] mt-1">SocialSure Private Limited</p>
-                        <p class="mono-meta text-muted mt-2">New Delhi, India</p>
-                        <p class="leading-[1.65] text-[0.96875rem] mt-4 max-w-[60ch]">Founding and leading an AI-first company, owning product vision, engineering, and strategy while building intelligent technology designed to create opportunity at scale.</p>
-                        <div class="flex flex-wrap gap-2 mt-5">
-                            <span class="tag-mono">Applied AI</span><span class="tag-mono">Leadership</span><span class="tag-mono">Product</span><span class="tag-mono">Strategy</span>
+    <section id="experience" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Experience</h2>
+            <div class="sec-body">
+                <ol class="xp">
+                    <li>
+                        <p class="when">Now</p>
+                        <div>
+                            <h3 class="h3">Founder and CEO</h3>
+                            <p class="org">SocialSure Private Limited, New Delhi</p>
+                            <p class="what">Founding and leading an AI-first company: product direction, engineering, and the strategy that takes ideas from prototype to production.</p>
                         </div>
-                    </div>
-                </li>
-                <li class="exp-row grid md:grid-cols-[200px_1fr] gap-x-10 py-9 border-b border-hairline reveal d1">
-                    <div class="mono-meta text-muted uppercase pt-1.5 mb-4 md:mb-0">2024 - Present</div>
-                    <div class="exp-content">
-                        <span class="t-node" aria-hidden="true"></span>
-                        <h3 class="h3-serif" style="font-weight:500;">Founder &amp; Lead Software Engineer</h3>
-                        <p class="text-gold-deep text-[0.9375rem] font-[550] mt-1">CustomGlide, a SocialSure brand</p>
-                        <p class="mono-meta text-muted mt-2">Remote · International</p>
-                        <p class="leading-[1.65] text-[0.96875rem] mt-4 max-w-[60ch]">Delivering contract software for enterprise clients across Malaysia, Canada, and the UAE, owning the full cycle from scoping and architecture through delivery, handover, and post-launch support.</p>
-                        <div class="flex flex-wrap gap-2 mt-5">
-                            <span class="tag-mono">Enterprise CRM</span><span class="tag-mono">QR Ticketing</span><span class="tag-mono">Automation</span><span class="tag-mono">Cloud</span>
+                    </li>
+                    <li>
+                        <p class="when">2024 to now</p>
+                        <div>
+                            <h3 class="h3">Founder and lead software engineer</h3>
+                            <p class="org">CustomGlide, a SocialSure brand, remote</p>
+                            <p class="what">Contract software for enterprise clients in Malaysia, Canada and the UAE, covering the whole cycle from scoping and architecture to delivery, handover and support after launch.</p>
                         </div>
-                    </div>
-                </li>
-                <li class="exp-row grid md:grid-cols-[200px_1fr] gap-x-10 py-9 border-b border-hairline reveal d2">
-                    <div class="mono-meta text-muted uppercase pt-1.5 mb-4 md:mb-0">Class of 2026</div>
-                    <div class="exp-content">
-                        <span class="t-node" aria-hidden="true"></span>
-                        <h3 class="h3-serif" style="font-weight:500;">B.Tech in Mathematics &amp; Computing</h3>
-                        <p class="text-gold-deep text-[0.9375rem] font-[550] mt-1">Delhi Technological University (formerly DCE)</p>
-                        <p class="mono-meta text-muted mt-2">New Delhi, India</p>
-                        <p class="leading-[1.65] text-[0.96875rem] mt-4 max-w-[60ch]">Comprehensive education in computer science fundamentals, advanced mathematics, software engineering, data structures, algorithms, and emerging technologies including AI/ML and blockchain.</p>
-                        <div class="flex flex-wrap gap-2 mt-5">
-                            <span class="tag-mono">Algorithms</span><span class="tag-mono">Data Structures</span><span class="tag-mono">Machine Learning</span><span class="tag-mono">Mathematics</span>
+                    </li>
+                    <li>
+                        <p class="when">Class of 2026</p>
+                        <div>
+                            <h3 class="h3">B.Tech in Mathematics and Computing</h3>
+                            <p class="org">Delhi Technological University (formerly DCE), New Delhi</p>
+                            <p class="what">Computer science fundamentals, advanced mathematics, software engineering, data structures and algorithms, with coursework in machine learning and blockchain.</p>
                         </div>
-                    </div>
-                </li>
-            </ol>
-            <div class="mt-10 reveal">
-                <a href="uploads/resume.pdf" class="btn-ghost" download>
-                    Download Résumé <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-down"></use></svg></span>
-                </a>
+                    </li>
+                </ol>
+                <p class="links" style="margin-top:2rem"><a href="uploads/resume.pdf" class="link" download>Download the résumé (PDF)</a></p>
             </div>
         </div>
     </section>
 
     <!-- ============ VENTURES ============ -->
-    <section id="ventures" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Building in the <span class="text-gold-deep">AI Space</span></h2>
-                <p class="lead mt-5">Turning research-grade ideas into products people actually use.</p>
-            </div>
-
-            <!-- Chapter spread: the dark flagship plate -->
-            <div class="bezel mt-12 reveal">
-            <div class="bg-dark rounded-[10px] gilt-top p-8 md:p-12">
-                <p class="mono-meta" style="color:#d9b45b;">Founder &amp; CEO · AI-First Company</p>
-                <h3 class="display-m mt-4" style="color:#f5f2ea;">SocialSure Private Limited</h3>
-                <div class="grid lg:grid-cols-[1.1fr_1fr] gap-x-14 gap-y-8 mt-7">
-                    <div class="space-y-5">
-                    <p class="text-ondark-soft leading-[1.65]">
-                        SocialSure is Mohd Shayan's AI venture, a company spanning multiple interests across artificial intelligence, built to make intelligent technology genuinely useful, accessible, and human. As founder, he sets the product vision, leads engineering, and steers the strategy that takes ideas from prototype to production.
-                    </p>
-                    <p class="text-ondark-soft leading-[1.65]">
-                        The company's work runs across three fronts: <strong class="text-ondark">AI training</strong>, an <strong class="text-ondark">AI-powered social media ecosystem</strong>, and a growing suite of <strong class="text-ondark">AI-driven products</strong>, united by one conviction: technology should create opportunity, not concentrate it.
-                    </p>
-                <div class="flex flex-wrap gap-2 mt-2">
-                    <span class="tag-dark">AI Training</span><span class="tag-dark">Social Media Ecosystem</span><span class="tag-dark">AI Products</span><span class="tag-dark">Applied AI</span>
-                </div>
+    <section id="ventures" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Ventures</h2>
+            <div class="sec-body">
+                <article class="venture">
+                    <h3 class="h3">SocialSure Private Limited</h3>
+                    <p class="role">Founder and CEO</p>
+                    <div class="copy">
+                        <p>SocialSure is Mohd Shayan's AI company. He sets its product direction, leads engineering, and runs the strategy that takes ideas from prototype to production.</p>
+                        <p>The work runs on three fronts: <strong>AI training</strong>, where the company develops and trains models and the data pipelines behind them; an <strong>AI social media platform</strong> built around creation, connection and discovery; and a growing set of <strong>AI products</strong> for everyday problems. The company's income also funds the philanthropy below.</p>
                     </div>
-                    <ul class="border-t border-white/[0.12] divide-y divide-white/[0.12] lg:border-t-0 lg:pt-1">
-                        <li class="py-4 grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1">
-                            <div class="flex items-center gap-3"><svg class="icon text-gold-bright text-sm shrink-0" aria-hidden="true"><use href="/assets/icons.svg#i-lightbulb"></use></svg><h4 class="card-title" style="color:#f5f2ea;">Vision-led</h4></div>
-                            <p class="text-ondark-soft text-sm leading-relaxed">From a single idea to a company, built around a long-term view of where AI is heading.</p>
-                        </li>
-                        <li class="py-4 grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1">
-                            <div class="flex items-center gap-3"><svg class="icon text-gold-bright text-sm shrink-0" aria-hidden="true"><use href="/assets/icons.svg#i-stack"></use></svg><h4 class="card-title" style="color:#f5f2ea;">Engineer-founded</h4></div>
-                            <p class="text-ondark-soft text-sm leading-relaxed">Deep technical roots mean products that are as robust under the hood as they are polished on top.</p>
-                        </li>
-                        <li class="py-4 grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1">
-                            <div class="flex items-center gap-3"><svg class="icon text-gold-bright text-sm shrink-0" aria-hidden="true"><use href="/assets/icons.svg#i-heart"></use></svg><h4 class="card-title" style="color:#f5f2ea;">Purpose-driven</h4></div>
-                            <p class="text-ondark-soft text-sm leading-relaxed">Profit and purpose aren't at odds; the venture funds and fuels the impact work he cares about.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            </div>
-
-            <!-- Focus areas: return to daylight -->
-            <div class="ruled-grid md:grid-cols-3 mt-6 reveal">
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cpu"></use></svg></div>
-                    <h4 class="card-title mb-2"><span class="sweep-target">AI Training</span></h4>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">Developing and training models, building the data pipelines and intelligence that power everything the company ships.</p>
-                </div>
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-share-network"></use></svg></div>
-                    <h4 class="card-title mb-2"><span class="sweep-target">AI Social Media Ecosystem</span></h4>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">A social platform reimagined around AI, smarter creation, connection, and discovery for the next generation of users.</p>
-                </div>
-                <div class="cell">
-                    <div class="icon-sq mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cube"></use></svg></div>
-                    <h4 class="card-title mb-2"><span class="sweep-target">AI-Driven Products</span></h4>
-                    <p class="text-body text-[0.9375rem] leading-relaxed">A growing portfolio of intelligent products that put applied AI to work solving real, everyday problems.</p>
-                </div>
-            </div>
-
-            <!-- Services brand: CustomGlide -->
-            <div class="plate plate-lg p-8 md:p-10 mt-6 reveal d1">
-                <div class="grid lg:grid-cols-[1fr_auto] gap-8 items-start">
-                    <div class="min-w-0">
-                        <p class="mono-meta text-gold-deep">Founder &amp; Lead Software Engineer · Software Services</p>
-                        <h3 class="display-m mt-3">CustomGlide</h3>
-                        <p class="text-body leading-[1.65] mt-5 max-w-[62ch]">
-                            CustomGlide is SocialSure's software services brand, delivering contract engineering for enterprise clients across <strong class="text-ink">Malaysia, Canada, and the UAE</strong>. Mohd Shayan owns each engagement end to end, from scoping and architecture through delivery, handover, and post-launch support.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="tag-mono">Enterprise CRM</span><span class="tag-mono">QR Ticketing</span><span class="tag-mono">AI Automation</span><span class="tag-mono">Cloud Deployment</span>
-                        </div>
+                </article>
+                <article class="venture">
+                    <h3 class="h3">CustomGlide</h3>
+                    <p class="role">Founder and lead software engineer</p>
+                    <div class="copy">
+                        <p>CustomGlide is SocialSure's software services brand. It builds contract software for enterprise clients in Malaysia, Canada and the UAE, mostly CRM, QR ticketing, automation and cloud deployment, and Mohd Shayan runs each engagement himself, from scoping and architecture through delivery, handover and support.</p>
                     </div>
-                    <a href="https://customglide.org" target="_blank" rel="noopener noreferrer" class="btn-ghost shrink-0">
-                        Visit CustomGlide <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg></span>
-                    </a>
-                </div>
-
+                    <p class="links"><a href="https://customglide.org" target="_blank" rel="noopener noreferrer" class="link">customglide.org</a></p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- ============ IMPACT ============ -->
-    <section id="impact" class="py-16 md:py-24 bg-cream">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Giving Back to <span class="text-gold-deep">Children in Need</span></h2>
-                <p class="lead mt-5">The measure of progress is who it lifts along the way.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 mt-12 items-start">
-                <div>
-                    <div class="max-w-[60ch] reveal">
-                        <p class="leading-[1.7] text-[1.03125rem] mb-5">
-                            Alongside his work in technology, Mohd Shayan dedicates time and resources to the children who need it most. He supports causes that open doors for young people, because talent is universal, but opportunity is not.
-                        </p>
-                        <p class="leading-[1.7] text-[1.03125rem]">
-                            From funding education and nutrition to bridging the digital divide, his goal is simple: help more children get a fair start, and a real chance to build the future on their own terms.
-                        </p>
-                    </div>
-                    <!-- Pull quote, set directly on the band -->
-                    <div class="quote-wrap mt-10 pl-2 reveal d1">
-                        <blockquote class="pull-quote">
-                            “Build things that matter, and make sure they reach the people who matter most.”
-                        </blockquote>
-                        <div class="quote-rule" aria-hidden="true"></div>
-                        <a href="/philanthropy/" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm mt-6 whitespace-nowrap">
-                            Photos and video from the work <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"></use></svg>
-                        </a>
-                    </div>
+    <!-- ============ PHILANTHROPY ============ -->
+    <section id="impact" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Philanthropy</h2>
+            <div class="sec-body">
+                <div class="copy">
+                    <p class="lead">Mohd Shayan gives time and money to causes that open doors for children in need.</p>
+                    <p>The aim is simple: help more children get a fair start, and the means to build their own future.</p>
                 </div>
+                <dl class="rows" style="margin-top:2.5rem">
+                    <div><dt>Education</dt><dd>Schooling, learning materials and mentorship for children who would otherwise go without.</dd></div>
+                    <div><dt>Nutrition and care</dt><dd>Meeting basic needs, so children can grow, learn and stay healthy.</dd></div>
+                    <div><dt>Digital access</dt><dd>Devices, connectivity and the skills to use them.</dd></div>
+                    <div><dt>Opportunity</dt><dd>Pathways and a fair start, so children can shape their own futures.</dd></div>
+                </dl>
+                <p class="links" style="margin-top:2rem"><a href="/philanthropy/" class="link">Photos and video from the work</a></p>
+            </div>
+        </div>
+    </section>
 
-                <div class="ruled-grid sm:grid-cols-2 reveal d1">
-                    <div class="cell">
-                        <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-graduation-cap"></use></svg></div>
-                        <h3 class="card-title mb-2"><span class="sweep-target">Education</span></h3>
-                        <p class="text-body text-[0.9375rem] leading-relaxed">Supporting schooling, learning materials, and mentorship for underserved children.</p>
+    <!-- ============ FELLOWSHIPS ============ -->
+    <section id="recognition" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Fellowships</h2>
+            <div class="sec-body">
+                <div class="cols-2">
+                    <div>
+                        <h3 class="h3">FRSA</h3>
+                        <p class="org" style="margin-top:.35rem;color:var(--ink);font-weight:540">Fellow of the Royal Society of Arts</p>
+                        <p style="margin-top:.75rem">A global fellowship for people working on social progress and the power of ideas, founded in London in 1754.</p>
                     </div>
-                    <div class="cell">
-                        <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bowl-food"></use></svg></div>
-                        <h3 class="card-title mb-2"><span class="sweep-target">Nutrition &amp; Care</span></h3>
-                        <p class="text-body text-[0.9375rem] leading-relaxed">Helping meet basic needs so children can grow, learn, and thrive.</p>
-                    </div>
-                    <div class="cell">
-                        <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-laptop"></use></svg></div>
-                        <h3 class="card-title mb-2"><span class="sweep-target">Digital Access</span></h3>
-                        <p class="text-body text-[0.9375rem] leading-relaxed">Bringing devices, connectivity, and tech skills to the next generation.</p>
-                    </div>
-                    <div class="cell">
-                        <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-signpost"></use></svg></div>
-                        <h3 class="card-title mb-2"><span class="sweep-target">Opportunity</span></h3>
-                        <p class="text-body text-[0.9375rem] leading-relaxed">Creating pathways and a fair start for children to shape their own futures.</p>
+                    <div>
+                        <h3 class="h3">FRGS</h3>
+                        <p class="org" style="margin-top:.35rem;color:var(--ink);font-weight:540">Fellow of the Royal Geographical Society</p>
+                        <p style="margin-top:.75rem">One of the oldest geographical societies, advancing the understanding of people, places and the planet since 1830.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============ RECOGNITION ============ -->
-    <section id="recognition" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Fellowships &amp; <span class="text-gold-deep">Distinctions</span></h2>
-                <p class="lead mt-5">Elected a Fellow of two of the world's most storied societies.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6 mt-12">
-                <div class="plate cert p-10 md:p-12 text-center reveal d1">
-                    <div class="font-display text-ink" style="font-weight:400; font-size:2.75rem; line-height:1;">FRSA</div>
-                    <p class="mono-meta text-muted mt-2">Post-nominal</p>
-                    <h3 class="card-title mt-6">Fellow of the Royal Society of Arts</h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-4 max-w-sm mx-auto">A global fellowship of changemakers committed to social progress and the power of ideas, founded in London in 1754.</p>
-                </div>
-                <div class="plate cert p-10 md:p-12 text-center reveal d2">
-                    <div class="font-display text-ink" style="font-weight:400; font-size:2.75rem; line-height:1;">FRGS</div>
-                    <p class="mono-meta text-muted mt-2">Post-nominal</p>
-                    <h3 class="card-title mt-6">Fellow of the Royal Geographical Society</h3>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-4 max-w-sm mx-auto">One of the world's foremost geographical bodies, advancing the understanding of people, places, and the planet since 1830.</p>
-                </div>
+    <!-- ============ RESEARCH ============ -->
+    <section id="publications" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Research</h2>
+            <div class="sec-body">
+                <article>
+                    <p class="meta">Selected for the ACL 2026 Student Research Workshop</p>
+                    <h3 class="h3" style="margin-top:.75rem;max-width:30em">Implementation and Analysis of the CYK Algorithm for Context-Free Grammar Recognition</h3>
+                    <p style="margin-top:.5rem;color:var(--ink)">Algorithmic Complexity, Probabilistic Extensions, and Theoretical Boundaries</p>
+                    <p class="meta" style="margin-top:1rem">Mohd Shayan. Supervised by Dr. Laxminarayan Das, Delhi Technological University.</p>
+                    <p class="copy" style="margin-top:1.25rem">An end-to-end study of the Cocke-Younger-Kasami (CYK) parsing algorithm: a deterministic parser built from first principles with a measured cubic-time complexity profile, a probabilistic Viterbi extension that recovers the most likely parse tree under ambiguity, and Pumping-Lemma proofs that establish the formal boundary of context-free recognition.</p>
+                    <p class="stack-line" style="margin-top:1rem">Formal languages, parsing, dynamic programming, PCFG, NLP</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- ============ PUBLICATIONS ============ -->
-    <section id="publications" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Published <span class="text-gold-deep">Research</span></h2>
-                <p class="lead mt-5">Peer-reviewed work at the intersection of formal language theory and modern NLP.</p>
+    <!-- ============ WORK ============ -->
+    <section id="projects" class="sec">
+        <div class="wrap sec-grid">
+            <div class="sec-title">
+                <h2 class="h-sec">Work</h2>
+                <span class="meta">14 projects</span>
             </div>
-
-            <!-- Citation plate -->
-            <article class="plate rule-gold p-8 md:p-10 mt-12 reveal d1">
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="chip-pill">Selected</span>
-                    <span class="chip-pill">ACL 2026 &middot; Student Research Workshop</span>
+            <div class="sec-body">
+                <div class="work-grid">
+                <article class="work-item md:col-span-2">
+                    <div class="work-shot"><img src="assets/projects/kamapathy.webp" srcset="assets/projects/kamapathy-640.webp 640w, assets/projects/kamapathy.webp 1200w" sizes="(min-width:1024px) 48rem, calc(100vw - 2.5rem)" alt="Kamapathy desktop browser with an agent working in its own space, framed by a green ring, and a bar to take over" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Kamapathy</h3><span class="work-kind">Agents</span></div>
+                    <p>A calm desktop browser shared with AI agents: each works in a space of its own, in plain sight, with your sign-ins, and you can take over with one click. Open source, Chromium underneath, with a local API any agent can drive. macOS, Windows and Linux.</p>
+                    <p class="stack-line">Electron, TypeScript, Chromium</p>
+                    <div class="links"><a href="https://kamapathy.app" target="_blank" rel="noopener noreferrer" class="link" aria-label="Download Kamapathy">Download</a><a href="https://kamapathy.app/#demo" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open the Kamapathy live demo">Live demo</a><a href="https://github.com/shayanmohd/kamapathy" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Kamapathy on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/shayanomaly.webp" srcset="assets/projects/shayanomaly-640.webp 640w, assets/projects/shayanomaly.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="Shayanomaly Web3 trading terminal" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Shayanomaly</h3><span class="work-kind">Web3</span></div>
+                    <p>Browser-based quantitative trading terminal streaming live order books from five exchanges and detecting cross-venue arbitrage, with an optional self-hosted engine for MEV-protected execution via Flashbots.</p>
+                    <p class="stack-line">Next.js, Solidity, Ethers.js</p>
+                    <div class="links"><a href="https://shayanmohd.github.io/Shayanomaly/" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open Shayanomaly">Live demo</a><a href="https://github.com/shayanmohd/Shayanomaly" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Shayanomaly on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/customglide-crm.webp" srcset="assets/projects/customglide-crm-640.webp 640w, assets/projects/customglide-crm.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="CustomGlide CRM platform dashboard with sales pipeline and revenue reporting" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">CustomGlide CRM</h3><span class="work-kind">Client work</span></div>
+                    <p>A unified customer platform for enterprise clients, covering visual sales pipelines, marketing campaign execution, and service ticketing with live dashboards, built as a migration target for teams leaving Salesforce, HubSpot, and Zoho.</p>
+                    <p class="stack-line">CRM, dashboards, automation</p>
+                    <div class="links"><a href="https://demo.customglide.org" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open CustomGlide CRM">Live demo</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/customglide-qr.webp" srcset="assets/projects/customglide-qr-640.webp 640w, assets/projects/customglide-qr.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="CustomGlide QR ticketing and contactless entry system with a scannable visitor ticket" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">CustomGlide QR Ticketing</h3><span class="work-kind">Client work</span></div>
+                    <p>A QR ticketing and contactless entry system for visitor attractions: online booking, gateless scan-in validation, anti-replay ticket verification, and live visitor analytics, with no turnstiles required.</p>
+                    <p class="stack-line">QR entry, booking, analytics</p>
+                    <div class="links"><a href="https://demoqr.customglide.org" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open CustomGlide QR Ticketing">Live demo</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/deaify.webp" srcset="assets/projects/deaify-640.webp 640w, assets/projects/deaify.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="deAIfy web app, stripping AI tells from pasted text" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">deAIfy</h3><span class="work-kind">AI</span></div>
+                    <p>A cross-platform tool that strips AI tells (em dashes, curly quotes, hidden unicode, filler words) fully on-device, or rewrites text to sound human via a user-supplied LLM key.</p>
+                    <p class="stack-line">Expo, React Native, TypeScript</p>
+                    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.deAIfy.app" target="_blank" rel="noopener noreferrer" class="link" aria-label="deAIfy on Google Play">Google Play</a><a href="https://shayanmohd.github.io/deAIfy/" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open deAIfy">Try it in the browser</a><a href="https://github.com/shayanmohd/deAIfy" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for deAIfy on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/habittrack.webp" srcset="assets/projects/habittrack-640.webp 640w, assets/projects/habittrack.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="Habits Android app" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Habits</h3><span class="work-kind">Mobile</span></div>
+                    <p>A native Android habit tracker in Kotlin and Jetpack Compose, storing data fully offline via Room. MVVM and StateFlow architecture, a Glance home-screen widget, and nine-language localization.</p>
+                    <p class="stack-line">Kotlin, Jetpack Compose, Room</p>
+                    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.mohdshayan.habits" target="_blank" rel="noopener noreferrer" class="link" aria-label="Habits on Google Play">Google Play</a><a href="https://github.com/shayanmohd/habits-app" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Habits on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/turup-chaal.webp" srcset="assets/projects/turup-chaal-640.webp 640w, assets/projects/turup-chaal.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="Turup Chaal, a Court Piece trick-taking card game for Android" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Turup Chaal</h3><span class="work-kind">Game</span></div>
+                    <p>A production Court Piece trick-taking card game for Android, built solo in Unity and C#, with a pure-C# authoritative rules engine and host-authoritative Photon multiplayer using per-player anti-cheat state redaction.</p>
+                    <p class="stack-line">Unity, C#, Photon PUN2</p>
+                    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.socialsure.turupchaal" target="_blank" rel="noopener noreferrer" class="link" aria-label="Turup Chaal on Google Play">Google Play</a><a href="https://github.com/shayanmohd/Turup-Chaal" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Turup Chaal on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/advocate-yunus.webp" srcset="assets/projects/advocate-yunus-640.webp 640w, assets/projects/advocate-yunus.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="Advocate Yunus legal practice website" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Advocate Yunus</h3><span class="work-kind">Client work</span></div>
+                    <p>A search-optimised marketing website for a legal practice, built with Framer and static HTML and CSS. Ships structured SEO assets: sitemap, robots, security headers and an llms.txt for AI discoverability.</p>
+                    <p class="stack-line">Framer, HTML, CSS</p>
+                    <div class="links"><a href="https://advocateyunus.com" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open Advocate Yunus">Visit site</a><a href="https://github.com/shayanmohd/Advocatewebsite" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Advocate Yunus on GitHub">Code</a></div>
+                </article>
+                <article class="work-item">
+                    <div class="work-shot"><img src="assets/projects/portfolio-film.webp" srcset="assets/projects/portfolio-film-640.webp 640w, assets/projects/portfolio-film.webp 1200w" sizes="(min-width:1024px) 23rem, (min-width:768px) calc(50vw - 3rem), calc(100vw - 2.5rem)" alt="Still from Portfolio Film: the Mohd Shayan wordmark beside the homepage, mounted like a print" loading="lazy" decoding="async" width="1200" height="750"></div>
+                    <div class="work-name"><h3 class="h3">Portfolio Film</h3><span class="work-kind">Motion</span></div>
+                    <p>A 37-second film of this site, made from screenshots of the live homepage: the page mounted like a print, read chapter by chapter, and turned to the dark theme with one click.</p>
+                    <p class="stack-line">GSAP, Playwright, FFmpeg</p>
+                    <div class="links"><a href="/film/" class="link">Watch the film</a></div>
+                </article>
                 </div>
-                <h3 class="display-m mt-6" style="font-size:clamp(1.4rem,2.2vw,1.625rem); line-height:1.25;">Implementation and Analysis of the CYK Algorithm for Context-Free Grammar Recognition</h3>
-                <p class="text-gold-deep text-[0.9375rem] font-[550] mt-2">Algorithmic Complexity, Probabilistic Extensions, and Theoretical Boundaries</p>
-                <p class="mono-meta text-muted mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span class="cite-part">Mohd Shayan</span>
-                    <span class="cite-part">Supervised by Dr. Laxminarayan Das</span>
-                    <span class="cite-part">Delhi Technological University</span>
-                </p>
-                <p class="leading-[1.65] text-[1rem] mt-5 max-w-[68ch]">An end-to-end study of the Cocke-Younger-Kasami (CYK) parsing algorithm: a deterministic parser built from first principles with a measured cubic-time complexity profile, a probabilistic Viterbi extension that recovers the most likely parse tree under ambiguity, and Pumping-Lemma proofs that establish the formal boundary of context-free recognition.</p>
-                <div class="flex flex-wrap gap-2 mt-6">
-                    <span class="tag-mono">Formal Languages</span><span class="tag-mono">Parsing</span><span class="tag-mono">Dynamic Programming</span><span class="tag-mono">PCFG</span><span class="tag-mono">NLP</span>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="max-w-2xl mt-8 reveal">
-                <h2 class="h2 balance">Featured <span class="text-gold-deep">Projects</span></h2>
-                <p class="lead mt-5">A selection of work that showcases how Mohd Shayan builds across AI, product, and the web.</p>
-            </div>
-
-            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-                <!-- Kamapathy -->
-                <article class="plate overflow-hidden flex flex-col reveal d1">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/kamapathy.webp" srcset="assets/projects/kamapathy-640.webp 640w, assets/projects/kamapathy.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Kamapathy desktop browser with an agent working in its own space, framed by a green ring, and a bar to take over" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Kamapathy</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Agents</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A calm desktop browser shared with AI agents: each works in a space of its own, in plain sight, with your sign-ins, and you can take over with one click. Open source, Chromium underneath, with a local API any agent can drive. macOS, Windows and Linux.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Electron</span><span class="tag-chip">TypeScript</span><span class="tag-chip">Chromium</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://kamapathy.app" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Download Kamapathy">
-                                <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-download-simple"></use></svg> Download <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://kamapathy.app/#demo" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Open the Kamapathy live demo">
-                                Live Demo <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/kamapathy" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Kamapathy on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Shayanomaly -->
-                <article class="plate overflow-hidden flex flex-col reveal d2">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/shayanomaly.webp" srcset="assets/projects/shayanomaly-640.webp 640w, assets/projects/shayanomaly.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Shayanomaly Web3 trading terminal" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Shayanomaly</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Web3</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">Browser-based quantitative trading terminal streaming live order books from five exchanges and detecting cross-venue arbitrage, with an optional self-hosted engine for MEV-protected execution via Flashbots.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Next.js</span><span class="tag-chip">Solidity</span><span class="tag-chip">Ethers.js</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://shayanmohd.github.io/Shayanomaly/" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Open Shayanomaly">
-                                Live Demo <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/Shayanomaly" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Shayanomaly on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CustomGlide CRM -->
-                <article class="plate overflow-hidden flex flex-col reveal d3">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/customglide-crm.webp" srcset="assets/projects/customglide-crm-640.webp 640w, assets/projects/customglide-crm.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="CustomGlide CRM platform dashboard with sales pipeline and revenue reporting" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">CustomGlide CRM</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Client Work</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A unified customer platform for enterprise clients, covering visual sales pipelines, marketing campaign execution, and service ticketing with real-time dashboards, built as a migration target for teams leaving Salesforce, HubSpot, and Zoho.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">CRM</span><span class="tag-chip">Dashboards</span><span class="tag-chip">Automation</span>
-                        </div>
-                        <a href="https://demo.customglide.org" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Open CustomGlide CRM">
-                            Live Demo <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- CustomGlide QR Ticketing -->
-                <article class="plate overflow-hidden flex flex-col reveal d4">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/customglide-qr.webp" srcset="assets/projects/customglide-qr-640.webp 640w, assets/projects/customglide-qr.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="CustomGlide QR ticketing and contactless entry system with a scannable visitor ticket" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">CustomGlide QR Ticketing</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Client Work</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A QR ticketing and contactless entry system for visitor attractions: online booking, gateless scan-in validation, anti-replay ticket verification, and live visitor analytics, with no turnstiles required.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">QR Entry</span><span class="tag-chip">Booking</span><span class="tag-chip">Analytics</span>
-                        </div>
-                        <a href="https://demoqr.customglide.org" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Open CustomGlide QR Ticketing">
-                            Live Demo <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- deAIfy -->
-                <article class="plate overflow-hidden flex flex-col reveal d5">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/deaify.webp" srcset="assets/projects/deaify-640.webp 640w, assets/projects/deaify.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="deAIfy web app, stripping AI tells from pasted text" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">deAIfy</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">AI</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A cross-platform tool that strips AI tells (em dashes, curly quotes, hidden unicode, filler words) fully on-device, or rewrites text to sound human via a user-supplied LLM key.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Expo</span><span class="tag-chip">React Native</span><span class="tag-chip">TypeScript</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://play.google.com/store/apps/details?id=com.deAIfy.app" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="deAIfy on Google Play">
-                                <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-google-play-logo"></use></svg> Google Play <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://shayanmohd.github.io/deAIfy/" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Open deAIfy">
-                                Try It Live <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/deAIfy" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for deAIfy on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Habits -->
-                <article class="plate overflow-hidden flex flex-col reveal d6">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/habittrack.webp" srcset="assets/projects/habittrack-640.webp 640w, assets/projects/habittrack.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Habits Android app" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Habits</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Mobile</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A native Android habit tracker in Kotlin and Jetpack Compose, storing data fully offline via Room. MVVM + StateFlow architecture, a Glance home-screen widget, and nine-language localization.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Kotlin</span><span class="tag-chip">Jetpack Compose</span><span class="tag-chip">Room</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://play.google.com/store/apps/details?id=com.mohdshayan.habits" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Habits on Google Play">
-                                <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-google-play-logo"></use></svg> Google Play <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/habits-app" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Habits on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Turup Chaal -->
-                <article class="plate overflow-hidden flex flex-col reveal d1">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/turup-chaal.webp" srcset="assets/projects/turup-chaal-640.webp 640w, assets/projects/turup-chaal.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Turup Chaal, a Court Piece trick-taking card game for Android" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Turup Chaal</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Game</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A production Court Piece trick-taking card game for Android, built solo in Unity and C#, with a pure-C# authoritative rules engine and host-authoritative Photon multiplayer using per-player anti-cheat state redaction.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Unity</span><span class="tag-chip">C#</span><span class="tag-chip">Photon PUN2</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://play.google.com/store/apps/details?id=com.socialsure.turupchaal" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Turup Chaal on Google Play">
-                                <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-google-play-logo"></use></svg> Google Play <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/Turup-Chaal" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Turup Chaal on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Advocate Yunus -->
-                <article class="plate overflow-hidden flex flex-col reveal d2">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/advocate-yunus.webp" srcset="assets/projects/advocate-yunus-640.webp 640w, assets/projects/advocate-yunus.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Advocate Yunus legal practice website" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Advocate Yunus</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Client Work</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A search-optimised marketing website for a legal practice, built with Framer and static HTML/CSS. Ships structured SEO assets: sitemap, robots, security headers and an llms.txt for AI discoverability.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Framer</span><span class="tag-chip">HTML/CSS</span><span class="tag-chip">SEO</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://advocateyunus.com" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Open Advocate Yunus">
-                                Visit Site <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/Advocatewebsite" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Advocate Yunus on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Portfolio Film -->
-                <article class="plate overflow-hidden flex flex-col reveal d3">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/portfolio-film.webp" srcset="assets/projects/portfolio-film-640.webp 640w, assets/projects/portfolio-film.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Still from Portfolio Film: the Mohd Shayan wordmark beside the homepage, mounted like a print" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Portfolio Film</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Motion</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A 37-second film of this site, made from real screenshots: the homepage mounted like a print, read chapter by chapter, and turned to the dark theme with one click.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">GSAP</span><span class="tag-chip">Playwright</span><span class="tag-chip">FFmpeg</span>
-                        </div>
-                        <a href="/film/" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap">
-                            <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-play"></use></svg> Watch the Film <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"></use></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- GTA6.LLC (collapsed) -->
-                <article class="plate overflow-hidden flex-col reveal project-more">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/gta6.webp" srcset="assets/projects/gta6-640.webp 640w, assets/projects/gta6.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="GTA6.LLC launch hub with a live countdown" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">GTA6.LLC</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Web</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A static GTA 6 launch hub with a live countdown, pre-order guide, interactive map, and email capture, built on config-driven vanilla JavaScript with no build step, backed optionally by Supabase.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">JavaScript</span><span class="tag-chip">Supabase</span><span class="tag-chip">GitHub Pages</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://gta6.llc" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Open GTA6.LLC">
-                                Visit Site <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/gta6-marketplace" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for GTA6.LLC on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ShreezyPay Bot (collapsed) -->
-                <article class="plate overflow-hidden flex-col reveal project-more">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/shreezypay.webp" srcset="assets/projects/shreezypay-640.webp 640w, assets/projects/shreezypay.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Designed cover plate for ShreezyPay Bot, a Telegram escrow-mediation bot" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">ShreezyPay Bot</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Bot</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A Telegram escrow-mediation bot running unlimited group pairs simultaneously, enforcing per-user send permissions, keyword filtering, and reply-thread synchronization while re-sending messages to preserve party anonymity.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Python</span><span class="tag-chip">python-telegram-bot</span><span class="tag-chip">Telegram API</span>
-                        </div>
-                        <a href="https://github.com/shayanmohd/shreezypaybot" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Source code for ShreezyPay Bot on GitHub">
-                            View Code <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Minimalist Calculator (collapsed) -->
-                <article class="plate overflow-hidden flex-col reveal project-more">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/calculator.webp" srcset="assets/projects/calculator-640.webp 640w, assets/projects/calculator.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Designed cover plate for Minimalist Calculator, an Android calculator concealing an encrypted vault" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Minimalist Calculator</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Mobile</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">A native Android calculator in Java that conceals an encrypted photo and video vault, unlocked only by a secret tap sequence. Media is AES-GCM encrypted via the Android Keystore.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">Java</span><span class="tag-chip">Android</span><span class="tag-chip">AES-GCM</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a href="https://play.google.com/store/apps/details?id=com.socialsure.calculator" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Minimalist Calculator on Google Play">
-                                <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-google-play-logo"></use></svg> Google Play <svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg>
-                            </a>
-                            <a href="https://github.com/shayanmohd/calculator" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-muted hover:text-ink font-[550] text-sm transition-colors whitespace-nowrap" aria-label="Source code for Minimalist Calculator on GitHub">
-                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> Code
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Wordle Plus (collapsed) -->
-                <article class="plate overflow-hidden flex-col reveal project-more">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/wordle-plus.webp" srcset="assets/projects/wordle-plus-640.webp 640w, assets/projects/wordle-plus.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Wordle Plus game board in timed mode" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Wordle Plus</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Game</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">Extends the daily word-guessing game with a shareable, independently-tracked practice mode and an optional 60/120/180-second timed countdown, layered onto a React and TypeScript base with hard and high-contrast modes.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">React</span><span class="tag-chip">TypeScript</span><span class="tag-chip">Tailwind CSS</span>
-                        </div>
-                        <a href="https://github.com/shayanmohd/wordle-plus" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Source code for Wordle Plus on GitHub">
-                            View Code <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Portfolio v2 (collapsed) -->
-                <article class="plate overflow-hidden flex-col reveal project-more">
-                    <div class="p-4 pb-0">
-                        <div class="shot-mat">
-                            <img src="assets/projects/portfolio-v2.webp" srcset="assets/projects/portfolio-v2-640.webp 640w, assets/projects/portfolio-v2.webp 1200w" sizes="(min-width:1024px) 19.25rem, (min-width:768px) calc(50vw - 4.5rem), calc(100vw - 5.25rem)" alt="Mohd Shayan portfolio website" loading="lazy" width="1200" height="750"
-                                 class="w-full aspect-[16/10] object-cover object-top">
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <h3 class="card-title text-lg"><span class="sweep-target">Portfolio v2</span></h3>
-                            <span class="chip-mini shrink-0 mt-0.5">Web</span>
-                        </div>
-                        <p class="text-body text-[0.9375rem] leading-relaxed flex-1">This portfolio itself: a static, fully responsive site engineered for SEO and AI discoverability, with JSON-LD @graph structured data, XML sitemaps, and explicit crawler permissions for major AI and LLM bots.</p>
-                        <div class="flex flex-wrap gap-2 my-5">
-                            <span class="tag-chip">HTML5</span><span class="tag-chip">Tailwind CSS</span><span class="tag-chip">Schema.org</span>
-                        </div>
-                        <a href="https://github.com/shayanmohd/mohdshayan" target="_blank" rel="noopener noreferrer" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm whitespace-nowrap" aria-label="Source code for Portfolio v2 on GitHub">
-                            View Code <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg>
-                        </a>
-                    </div>
-                </article>
-            </div>
-
-            <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
-                <button id="projects-toggle" type="button" class="btn-ghost font-mono uppercase tracking-[0.08em] !text-[0.8125rem]" aria-expanded="false" aria-controls="projects-grid">
-                    <span data-toggle-label>View all 14 projects</span>
-                    <svg class="icon text-xs transition-transform duration-300" data-toggle-chevron aria-hidden="true"><use href="/assets/icons.svg#i-caret-down"></use></svg>
-                </button>
-                <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="btn-ghost font-mono uppercase tracking-[0.08em] !text-[0.8125rem]">
-                    <svg class="icon text-base" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg> GitHub Profile
-                    <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-up-right"></use></svg></span>
-                </a>
+                <h3 class="card-title" style="margin-top:4.5rem;margin-bottom:1rem">More projects</h3>
+                <ul class="more-list">
+                <li>
+                    <div><h4 class="card-title">GTA6.LLC</h4><span class="work-kind">Web</span></div>
+                    <p>A static GTA 6 launch hub with a live countdown, pre-order guide, interactive map and email capture, in config-driven vanilla JavaScript with optional Supabase.</p>
+                    <div class="links"><a href="https://gta6.llc" target="_blank" rel="noopener noreferrer" class="link" aria-label="Open GTA6.LLC">Visit site</a><a href="https://github.com/shayanmohd/gta6-marketplace" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for GTA6.LLC on GitHub">Code</a></div>
+                </li>
+                <li>
+                    <div><h4 class="card-title">ShreezyPay Bot</h4><span class="work-kind">Bot</span></div>
+                    <p>A Telegram escrow-mediation bot that runs many group pairs at once, with per-user send permissions, keyword filtering and anonymous re-sending.</p>
+                    <div class="links"><a href="https://github.com/shayanmohd/shreezypaybot" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for ShreezyPay Bot on GitHub">Code</a></div>
+                </li>
+                <li>
+                    <div><h4 class="card-title">Minimalist Calculator</h4><span class="work-kind">Mobile</span></div>
+                    <p>An Android calculator in Java that hides an encrypted photo and video vault behind a secret tap sequence, with AES-GCM keys in the Android Keystore.</p>
+                    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.socialsure.calculator" target="_blank" rel="noopener noreferrer" class="link" aria-label="Minimalist Calculator on Google Play">Google Play</a><a href="https://github.com/shayanmohd/calculator" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Minimalist Calculator on GitHub">Code</a></div>
+                </li>
+                <li>
+                    <div><h4 class="card-title">Wordle Plus</h4><span class="work-kind">Game</span></div>
+                    <p>The daily word game with a separately tracked practice mode and optional 60, 120 or 180 second timed rounds, in React and TypeScript.</p>
+                    <div class="links"><a href="https://github.com/shayanmohd/wordle-plus" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Wordle Plus on GitHub">Code</a></div>
+                </li>
+                <li>
+                    <div><h4 class="card-title">Portfolio v2</h4><span class="work-kind">Web</span></div>
+                    <p>The previous version of this site: static, responsive, and built for search and AI discoverability with a JSON-LD graph, XML sitemaps and crawler permissions.</p>
+                    <div class="links"><a href="https://github.com/shayanmohd/mohdshayan" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code for Portfolio v2 on GitHub">Code</a></div>
+                </li>
+                </ul>
+                <p class="links sec-foot"><a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="link">Everything else is on GitHub</a></p>
             </div>
         </div>
     </section>
 
-    <!-- ============ BLOG (cards regenerated from content/posts by npm run build:pages) ============ -->
-    <section id="blog" class="py-20 md:py-[6.5rem]">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-end mt-8">
-                <div class="max-w-2xl reveal">
-                    <h2 class="h2 balance">Latest <span class="text-gold-deep">Writing</span></h2>
-                    <p class="lead mt-5">Notes on engineering, AI, and building for the people technology leaves behind.</p>
-                </div>
-                <a href="/blog/" class="btn-ghost justify-self-start lg:justify-self-end reveal d1">
-                    Read the blog <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-right"></use></svg></span>
-                </a>
+    <!-- ============ WRITING (rows regenerated from content/posts by npm run build:pages) ============ -->
+    <section id="blog" class="sec">
+        <div class="wrap sec-grid">
+            <div class="sec-title">
+                <h2 class="h-sec">Writing</h2>
+                <span class="meta">Notes on engineering, AI, and building for people technology leaves out.</span>
             </div>
+            <div class="sec-body">
             <!-- blog:start -->
-            <div class="ruled-grid md:grid-cols-3 mt-12 reveal">
-                <a href="/blog/the-regulation-is-a-reducer/" class="cell block">
-                    <p class="mono-meta text-muted">16 October 2026 · 6 min read</p>
-                    <h3 class="card-title text-lg mt-3"><span class="sweep-target">The regulation is a reducer</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Product &amp; Enterprise</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Dutyclock turns the drivers' hours rules into a pure function over a log of taps, with golden tests built from the regulator's own worked examples. What it shows is advisory, and it says so.</p>
-                </a>
-                <a href="/blog/policy-without-to-is-public/" class="cell block">
-                    <p class="mono-meta text-muted">15 October 2026 · 6 min read</p>
-                    <h3 class="card-title text-lg mt-3"><span class="sweep-target">Without a TO clause, every policy is public</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Backend Architecture</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">A policy without a TO clause applies to PUBLIC, which includes anon. That made KabutarBaazi's listings and profiles readable with a curl and the key inside the APK.</p>
-                </a>
-                <a href="/blog/tuner-subtracts-its-own-drone/" class="cell block">
-                    <p class="mono-meta text-muted">14 October 2026 · 6 min read</p>
-                    <h3 class="card-title text-lg mt-3"><span class="sweep-target">The tuner subtracts its own drone</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Mobile &amp; Games</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">A tuner that plays a drone through the speaker can hear itself louder than the player. Beatwheel cancels its own drone with a recursive least squares filter and shows beats near unison.</p>
-                </a>
-            </div>
+            <ul class="post-rows">
+                <li><a href="/blog/the-regulation-is-a-reducer/">
+                    <p class="when">16 October 2026</p>
+                    <div><h3 class="h3"><span class="sweep-target">The regulation is a reducer</span></h3><p>Dutyclock turns the drivers' hours rules into a pure function over a log of taps, with golden tests built from the regulator's own worked examples. What it shows is advisory, and it says so.</p></div>
+                </a></li>
+                <li><a href="/blog/policy-without-to-is-public/">
+                    <p class="when">15 October 2026</p>
+                    <div><h3 class="h3"><span class="sweep-target">Without a TO clause, every policy is public</span></h3><p>A policy without a TO clause applies to PUBLIC, which includes anon. That made KabutarBaazi's listings and profiles readable with a curl and the key inside the APK.</p></div>
+                </a></li>
+                <li><a href="/blog/tuner-subtracts-its-own-drone/">
+                    <p class="when">14 October 2026</p>
+                    <div><h3 class="h3"><span class="sweep-target">The tuner subtracts its own drone</span></h3><p>A tuner that plays a drone through the speaker can hear itself louder than the player. Beatwheel cancels its own drone with a recursive least squares filter and shows beats near unison.</p></div>
+                </a></li>
+            </ul>
             <!-- blog:end -->
+                <p class="links sec-foot"><a href="/blog/" class="link">All writing</a><a href="/subscribe/" class="link">Subscribe</a></p>
+            </div>
         </div>
     </section>
 
-    <!-- ============ FREE TOOLS (cells regenerated from content/tools.json by npm run build:pages) ============ -->
-    <section id="tools" class="py-20 md:py-[6.5rem] bg-cream">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule reveal">
-            <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-end mt-8">
-                <div class="max-w-2xl reveal">
-                    <h2 class="h2 balance">Free <span class="text-gold-deep">Tools</span></h2>
-                    <p class="lead mt-5">Small utilities Mohd Shayan builds and gives away. Each one runs entirely in the browser and keeps what you enter on your device.</p>
-                </div>
-                <a href="/tools/" class="btn-ghost justify-self-start lg:justify-self-end reveal d1">
-                    Browse all tools <span class="btn-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#i-arrow-right"></use></svg></span>
-                </a>
+    <!-- ============ FREE TOOLS (rows regenerated from content/tools.json by npm run build:pages) ============ -->
+    <section id="tools" class="sec">
+        <div class="wrap sec-grid">
+            <div class="sec-title">
+                <h2 class="h-sec">Free tools</h2>
+                <span class="meta">Small utilities that run entirely in your browser, so what you enter stays on your device.</span>
             </div>
+            <div class="sec-body">
             <!-- tools:start -->
-            <div class="ruled-grid sm:grid-cols-2 lg:grid-cols-4 mt-12 reveal">
-                <a href="/tools/deaify/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-broom"></use></svg></div>
+            <div class="tool-cols">
+                <a href="/tools/deaify/">
                     <h3 class="card-title"><span class="sweep-target">deAIfy</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Writing</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Strip em dashes, curly quotes, hidden characters and stock AI phrases from any text, with a live diff of every change.</p>
+                    <p>Strip em dashes, curly quotes, hidden characters and stock AI phrases from any text, with a live diff of every change.</p>
                 </a>
-                <a href="/tools/commission/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-hand-coins"></use></svg></div>
+                <a href="/tools/commission/">
                     <h3 class="card-title"><span class="sweep-target">Commission Calculator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Business &amp; money</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Flat or tiered plans with base pay and splits, plus a reverse mode that finds the sales needed to hit a target.</p>
+                    <p>Flat or tiered plans with base pay and splits, plus a reverse mode that finds the sales needed to hit a target.</p>
                 </a>
-                <a href="/tools/gst/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-receipt"></use></svg></div>
+                <a href="/tools/gst/">
                     <h3 class="card-title"><span class="sweep-target">GST Calculator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Business &amp; money</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Add or remove GST at any rate, with the CGST, SGST and IGST split ready for an invoice.</p>
+                    <p>Add or remove GST at any rate, with the CGST, SGST and IGST split ready for an invoice.</p>
                 </a>
-                <a href="/tools/emi/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bank"></use></svg></div>
+                <a href="/tools/emi/">
                     <h3 class="card-title"><span class="sweep-target">EMI Calculator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Business &amp; money</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Monthly EMI, total interest, a full amortisation schedule, and exactly what prepaying saves.</p>
+                    <p>Monthly EMI, total interest, a full amortisation schedule, and exactly what prepaying saves.</p>
                 </a>
-                <a href="/tools/margin/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chart-pie-slice"></use></svg></div>
+                <a href="/tools/margin/">
                     <h3 class="card-title"><span class="sweep-target">Margin Calculator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Business &amp; money</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Margin, markup and profit from cost and price, or the selling price you need for a target margin.</p>
+                    <p>Margin, markup and profit from cost and price, or the selling price you need for a target margin.</p>
                 </a>
-                <a href="/tools/qr/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-qr-code"></use></svg></div>
+                <a href="/tools/qr/">
                     <h3 class="card-title"><span class="sweep-target">QR Code Generator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Everyday utilities</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Links, Wi-Fi logins, UPI payments and contact cards as crisp QR codes. PNG or SVG, no watermark, never expires.</p>
+                    <p>Links, Wi-Fi logins, UPI payments and contact cards as crisp QR codes. PNG or SVG, no watermark, never expires.</p>
                 </a>
-                <a href="/tools/compress/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrows-in"></use></svg></div>
+                <a href="/tools/compress/">
                     <h3 class="card-title"><span class="sweep-target">Image Compressor</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Everyday utilities</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Shrink, resize and convert photos to WebP, JPEG or AVIF in your browser, then download them all as a zip.</p>
+                    <p>Shrink, resize and convert photos to WebP, JPEG or AVIF in your browser, then download them all as a zip.</p>
                 </a>
-                <a href="/tools/password/" class="cell block">
-                    <div class="icon-sq wash mb-5"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-password"></use></svg></div>
+                <a href="/tools/password/">
                     <h3 class="card-title"><span class="sweep-target">Password Generator</span></h3>
-                    <p class="mono-meta text-gold-deep mt-1">Everyday utilities</p>
-                    <p class="text-body text-[0.9375rem] leading-relaxed mt-3">Strong random passwords, memorable passphrases and PINs from your device's secure random number generator.</p>
+                    <p>Strong random passwords, memorable passphrases and PINs from your device's secure random number generator.</p>
                 </a>
             </div>
             <!-- tools:end -->
+                <p class="links sec-foot"><a href="/tools/" class="link">All tools</a></p>
+            </div>
         </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section id="contact" class="py-16 md:py-24 bg-dark gilt-top">
-        <div class="max-w-content mx-auto px-6">
-            <hr class="section-rule on-dark reveal">
-
-            <div class="grid lg:grid-cols-[7fr_5fr] gap-10 lg:gap-14 mt-10 items-start">
-                <!-- Invite -->
-                <div class="reveal min-w-0">
-                    <h2 class="h2 balance" style="color:#f5f2ea;">Let's Build Something That <span class="text-gold-bright">Matters</span></h2>
-                    <p class="lead mt-5 max-w-xl" style="color:rgba(245,242,234,0.66);">Whether it's an AI product, a partnership for SocialSure, or a cause worth supporting, Mohd Shayan would welcome the conversation. Great things start with one.</p>
-
-                    <div class="flex flex-wrap gap-3 mt-8">
-                        <a href="mailto:contact@mohdshayan.com" class="btn-invert"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-paper-plane-tilt"></use></svg> Send a Message</a>
-                        <a href="https://calendly.com/mohdshayan" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-calendar-blank"></use></svg> Schedule a Call</a>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2 mt-8">
-                        <a href="mailto:contact@mohdshayan.com" class="social social-dark" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                        <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                        <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                        <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                        <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                        <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                    </div>
-
-                    <!-- Quick facts: machined well -->
-                    <div class="well p-7 sm:p-8 mt-10">
-                        <div class="flex items-start justify-between gap-6 py-3.5 border-b border-white/[0.08]">
-                            <p class="mono-meta uppercase shrink-0 whitespace-nowrap" style="color:rgba(245,242,234,0.5);">Based in</p>
-                            <p class="mono-meta text-right" style="color:#f5f2ea;">New Delhi, India · working globally</p>
-                        </div>
-                        <div class="flex items-start justify-between gap-6 py-3.5 border-b border-white/[0.08]">
-                            <p class="mono-meta uppercase shrink-0 whitespace-nowrap" style="color:rgba(245,242,234,0.5);">Email</p>
-                            <a href="mailto:contact@mohdshayan.com" class="sweep-link on-dark mono-meta text-right" style="color:#f5f2ea;">contact@mohdshayan.com</a>
-                        </div>
-                        <div class="flex items-start justify-between gap-6 py-3.5 border-b border-white/[0.08]">
-                            <p class="mono-meta uppercase shrink-0 whitespace-nowrap" style="color:rgba(245,242,234,0.5);">Phone</p>
-                            <a href="tel:+918920038741" class="sweep-link on-dark mono-meta text-right" style="color:#f5f2ea;">+91 89200 38741</a>
-                        </div>
-                        <div class="flex items-start justify-between gap-6 py-3.5">
-                            <p class="mono-meta uppercase shrink-0 whitespace-nowrap" style="color:rgba(245,242,234,0.5);">Fellowships</p>
-                            <p class="mono-meta text-right" style="color:#f5f2ea;">FRSA · FRGS</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Portrait: mounted print, closing the page as the hero opens it -->
-                <div class="reveal d1 min-w-0">
-                    <figure class="max-w-sm mx-auto lg:max-w-none">
-                        <div class="well p-2">
-                            <div class="print-mat">
-                                <img src="/assets/portrait-garden-640.webp" srcset="/assets/portrait-garden-640.webp 640w, /assets/portrait-garden-1100.webp 1100w" sizes="(min-width: 1024px) 26rem, 24rem"
-                                     alt="Mohd Shayan in sunglasses, hands on his hips, in front of a flowering hedge"
-                                     width="640" height="640" loading="lazy" decoding="async"
-                                     class="w-full aspect-square object-cover object-center">
-                            </div>
-                        </div>
-                    </figure>
-                </div>
+    <section id="contact" class="sec">
+        <div class="wrap sec-grid">
+            <h2 class="sec-title h-sec">Contact</h2>
+            <div class="sec-body">
+                <p class="lead measure">For an AI product, a partnership with SocialSure, or a cause worth supporting, write to</p>
+                <p style="margin-top:1rem"><a href="mailto:contact@mohdshayan.com" class="contact-mail">contact@mohdshayan.com</a></p>
+                <dl class="rows" style="margin-top:3rem">
+                    <div><dt>Phone</dt><dd><a href="tel:+918920038741" class="link num">+91 89200 38741</a></dd></div>
+                    <div><dt>Call</dt><dd><a href="https://calendly.com/mohdshayan" target="_blank" rel="noopener noreferrer" class="link">Book a time on Calendly</a></dd></div>
+                    <div><dt>Based in</dt><dd>New Delhi, India, working with clients abroad</dd></div>
+                    <div><dt>Elsewhere</dt><dd class="links" style="font-weight:400"><a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a><a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="link">GitHub</a><a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="link">Instagram</a><a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="link">X</a><a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="link">Reddit</a></dd></div>
+                </dl>
             </div>
         </div>
     </section>
@@ -1389,116 +798,26 @@
     </main>
 
     <!-- ============ FOOTER ============ -->
-    <footer class="bg-dark-3 border-t border-white/[0.08]">
-        <div class="max-w-content mx-auto px-6 py-14 grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+    <footer class="site-foot">
+        <div class="wrap foot-grid">
             <div>
-                <a href="#home" class="font-display text-2xl" style="color:#f5f2ea; font-weight:400;">Mohd Shayan<span class="text-gold-bright">.</span></a>
-                <p class="text-sm mt-3 max-w-xs leading-relaxed" style="color:rgba(245,242,234,0.55);">Product Engineer, AI Entrepreneur &amp; Philanthropist. Building technology with purpose.</p>
-                <div class="flex gap-3 mt-6">
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+                <a href="#home" class="wordmark" style="color:var(--ink)">Mohd Shayan</a>
+                <p class="meta">© 2026 Mohd Shayan, FRSA FRGS</p>
             </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Explore</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="#about" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">About</a></li>
-                    <li><a href="#ventures" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Ventures</a></li>
-                    <li><a href="#impact" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Impact</a></li>
-                    <li><a href="#recognition" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Recognition</a></li>
-                    <li><a href="#publications" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Research</a></li>
-                    <li><a href="#projects" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Work</a></li>
-                    <li><a href="/blog/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Blog</a></li>
-                    <li><a href="/tools/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Free tools</a></li>
-                    <li><a href="/philanthropy/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Philanthropy</a></li>
-                    <li><a href="https://demo.mohdshayan.com/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Demos</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Connect</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="mailto:contact@mohdshayan.com" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">contact@mohdshayan.com</a></li>
-                    <li><a href="tel:+918920038741" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">+91 89200 38741</a></li>
-                    <li><a href="uploads/resume.pdf" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);" download>Download Résumé</a></li>
-                    <li><a href="https://calendly.com/mohdshayan" target="_blank" rel="noopener noreferrer" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Schedule a Call</a></li>
-                </ul>
-            </div>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="/blog/">Writing</a>
+                <a href="/tools/">Free tools</a>
+                <a href="/philanthropy/">Philanthropy</a>
+                <a href="/film/">Film</a>
+                <a href="https://demo.mohdshayan.com/">Demos</a>
+                <a href="/subscribe/">Subscribe</a>
+                <a href="uploads/resume.pdf" download>Résumé</a>
+            </nav>
         </div>
-        <div class="border-t border-white/[0.08]">
-            <div class="max-w-content mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs" style="color:rgba(245,242,234,0.55);">
-                <span>© 2026 Mohd Shayan, FRSA FRGS. All rights reserved.</span>
-                <span>mohdshayan.com</span>
-            </div>
-        </div>
-        <div class="gilt-edge" aria-hidden="true"></div>
     </footer>
 
     <!-- ============ SCRIPTS ============ -->
     <script src="/assets/site.js" defer></script>
-    <script>
-        // Projects: "View all" expand / collapse
-        const projToggle = document.getElementById('projects-toggle');
-        const projGrid = document.getElementById('projects-grid');
-        if (projToggle && projGrid) {
-            const moreCards = Array.from(projGrid.querySelectorAll('.project-more'));
-            const toggleLabel = projToggle.querySelector('[data-toggle-label]');
-            const chevron = projToggle.querySelector('[data-toggle-chevron]');
-            let expanded = false;
-            projToggle.addEventListener('click', () => {
-                expanded = !expanded;
-                projGrid.classList.toggle('is-expanded', expanded);
-                projToggle.setAttribute('aria-expanded', String(expanded));
-                if (chevron) chevron.style.transform = expanded ? 'rotate(180deg)' : '';
-                if (toggleLabel) toggleLabel.textContent = expanded ? 'Show fewer projects' : 'View all 14 projects';
-                if (expanded) {
-                    // Staggered fade-in for the newly revealed cards
-                    moreCards.forEach((el, i) => {
-                        requestAnimationFrame(() => setTimeout(() => el.classList.add('in'), i * 70));
-                    });
-                } else {
-                    moreCards.forEach(el => el.classList.remove('in'));
-                    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                    document.getElementById('projects').scrollIntoView({ behavior: noMotion ? 'auto' : 'smooth', block: 'start' });
-                }
-            });
-        }
-
-        // Active nav link on scroll (scroll spy). A click sets the destination link at once and
-        // pauses the observer until the smooth scroll ends, so passing sections don't flash.
-        const navLinks = Array.from(document.querySelectorAll('header .nav-link'));
-        const linkMap = new Map(navLinks.map(l => [l.getAttribute('href').slice(1), l]));
-        const spySections = Array.from(document.querySelectorAll('section[id]')).filter(s => linkMap.has(s.id));
-        if ('IntersectionObserver' in window && spySections.length) {
-            let spyPaused = false;
-            const setActive = (link) => {
-                navLinks.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
-                if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'location'); }
-            };
-            document.addEventListener('click', (e) => {
-                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                const a = e.target.closest('a[href^="#"]');
-                if (!a || a.getAttribute('href') === '#main') return;
-                setActive(linkMap.get(a.getAttribute('href').slice(1)));
-                spyPaused = true;
-                let t;
-                const resume = () => {
-                    clearTimeout(t);
-                    spyPaused = false;
-                    const cur = spySections.find(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.45; });
-                    if (cur) setActive(linkMap.get(cur.id));
-                };
-                document.addEventListener('scrollend', resume, { once: true });
-                t = setTimeout(resume, 1500);
-            });
-            const spy = new IntersectionObserver((entries) => {
-                if (spyPaused) return;
-                entries.forEach(entry => { if (entry.isIntersecting) setActive(linkMap.get(entry.target.id)); });
-            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-            spySections.forEach(s => spy.observe(s));
-        }
-    </script>
+    <script src="/assets/home.js" defer></script>
 </body>
 </html>

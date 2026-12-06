@@ -114,7 +114,7 @@ function renderItem(item) {
   const dims = item.w ? `${item.w}×${item.h}${item.ow !== item.w ? ` → ${item.ow}×${item.oh}` : ''}` : '';
   const state = item.error ? `<span class="field-error">${escapeHtml(item.error)}</span>`
     : item.busy || !item.out ? '<span class="hint">Working…</span>'
-    : item.kept ? `<span class="saving worse">Already optimised · kept the original</span>`
+    : item.kept ? `<span class="saving worse">Already optimised, kept the original</span>`
     : `<span class="hint">${formatBytes(item.file.size)} → <b class="text-ink">${formatBytes(item.out.size)}</b></span> <span class="saving${saved <= 0 ? ' worse' : ''}">${saved > 0 ? `−${Math.round(saved * 100)}%` : `+${Math.round(-saved * 100)}%`}</span>`;
   li.innerHTML = `<img src="${item.outUrl || item.srcUrl}" alt="" loading="lazy">
     <div class="min-w-0">
@@ -132,7 +132,7 @@ function renderSummary() {
   const ready = items.filter(i => i.out);
   const before = ready.reduce((a, i) => a + i.file.size, 0);
   const after = ready.reduce((a, i) => a + i.out.size, 0);
-  $('#cx-summary').textContent = `${items.length} image${items.length === 1 ? '' : 's'}${ready.length ? ` · ${formatBytes(before)} → ${formatBytes(after)}${before > after ? ` · saved ${Math.round((1 - after / before) * 100)}%` : ''}` : ''}`;
+  $('#cx-summary').textContent = `${items.length} image${items.length === 1 ? '' : 's'}${ready.length ? `, ${formatBytes(before)} → ${formatBytes(after)}${before > after ? `, saved ${Math.round((1 - after / before) * 100)}%` : ''}` : ''}`;
   $('#cx-zip').disabled = !ready.length;
   $('#cx-results').hidden = !items.length;
 }
@@ -175,8 +175,8 @@ function openCompare(item) {
   $('#cx-before').src = item.srcUrl;
   $('#cx-after').src = item.outUrl;
   $('#cx-dialog-title').textContent = item.file.name;
-  $('#cx-tag-before').textContent = `Original · ${formatBytes(item.file.size)}`;
-  $('#cx-tag-after').textContent = `${NAMES[item.out.type] || 'Result'} · ${formatBytes(item.out.size)}`;
+  $('#cx-tag-before').textContent = `Original, ${formatBytes(item.file.size)}`;
+  $('#cx-tag-after').textContent = `${NAMES[item.out.type] || 'Result'}, ${formatBytes(item.out.size)}`;
   setPos(50);
   dialog.showModal();
 }

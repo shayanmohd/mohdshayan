@@ -132,7 +132,7 @@ function update() {
     rows.push(row(o.share !== 100 ? 'Commission on the deal' : 'Commission', money(e.gross, cur)));
     if (o.share !== 100) rows.push(row(`Your share (${plain(o.share, 2)}%)`, money(e.yours, cur)));
     if (showTotal) { rows.push(row('Base pay', money(o.base, cur))); rows.push(row('Total earnings', money(e.total, cur), 'total')); }
-    if (p.type === 'tiered' && p.method === 'retroactive' && sales > 0) rows.push(row('Tier reached', `${e.reached + 1} of ${p.tiers.length} · ${plain(e.rate, 3)}%`));
+    if (p.type === 'tiered' && p.method === 'retroactive' && sales > 0) rows.push(row('Tier reached', `${e.reached + 1} of ${p.tiers.length}, ${plain(e.rate, 3)}%`));
     if (e.attainment !== null) rows.push(row('Quota attainment', pct(e.attainment, 1)));
     summary = `Commission (${planName}): ${money(sales, cur)} of sales pays ${money(e.yours, cur)}${o.base ? `, ${money(e.total, cur)} with base pay` : ''} (effective rate ${pct(e.effectiveRate)}).`;
   }

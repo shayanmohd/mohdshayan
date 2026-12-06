@@ -29,7 +29,7 @@ const options = () => ({
 }[radio('codec')]);
 const stats = text => {
   const m = measure(text);
-  return `${plain(m.characters, 0)} ${m.characters === 1 ? 'character' : 'characters'} · ${plain(m.bytes, 0)} ${m.bytes === 1 ? 'byte' : 'bytes'}`;
+  return `${plain(m.characters, 0)} ${m.characters === 1 ? 'character' : 'characters'}, ${plain(m.bytes, 0)} ${m.bytes === 1 ? 'byte' : 'bytes'}`;
 };
 
 function render() {

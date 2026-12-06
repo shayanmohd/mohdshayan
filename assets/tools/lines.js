@@ -31,7 +31,7 @@ function render() {
   result = processLines(source, options());
   out.value = result.text;
   const s = result.stats;
-  $('#ln-in-stats').textContent = `${noun(s.linesIn, 'line', 'lines')} · ${noun(charCount(source), 'character', 'characters')}`;
+  $('#ln-in-stats').textContent = `${noun(s.linesIn, 'line', 'lines')}, ${noun(charCount(source), 'character', 'characters')}`;
   const chips = [['Lines in', s.linesIn, false], ['Lines out', s.linesOut, false], ['Duplicates removed', s.duplicatesRemoved, true], ['Empty removed', s.emptyRemoved, true]];
   $('#ln-stats').innerHTML = source ? chips.map(([label, n, hot]) => `<span class="count-chip${hot && n ? ' hot' : ''}">${label} <b>${count(n)}</b></span>`).join('') : '';
   $('#ln-copy').disabled = $('#ln-download').disabled = !result.text;

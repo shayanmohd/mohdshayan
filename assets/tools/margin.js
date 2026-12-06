@@ -64,7 +64,7 @@ function update() {
   cBar.style.width = `${100 - profitShare}%`;
   pBar.style.width = `${profitShare}%`;
   $('#mg-split').setAttribute('aria-label', `Of the price, cost is ${plain(100 - profitShare, 1)}% and profit is ${plain(profitShare, 1)}%`);
-  $('#mg-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Cost ${plain(100 - profitShare, 0)}%</span><span><i style="background:#b08a2e"></i>Profit ${plain(profitShare, 0)}%</span>`;
+  $('#mg-legend').innerHTML = `<span><i style="background:#4b89e6"></i>Cost ${plain(100 - profitShare, 0)}%</span><span><i style="background:#bdbdbd"></i>Profit ${plain(profitShare, 0)}%</span>`;
 
   const row = (dt, dd, cls = '') => `<div${cls ? ` class="${cls}"` : ''}><dt>${dt}</dt><dd>${dd}</dd></div>`;
   const rows = [row('Cost', m0(r.cost)), row('Price', m0(r.price)), row('Profit per unit', m0(r.profit), loss ? '' : 'good'), row('Gross margin', pct(r.margin, 2)), row('Markup', pct(r.markup, 2))];

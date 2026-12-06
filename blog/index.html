@@ -28,11 +28,10 @@
     <link rel="alternate" type="application/rss+xml" title="Mohd Shayan" href="https://mohdshayan.com/feed.xml">
     <link rel="shortcut icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#faf8f3">
-    <meta name="msapplication-TileColor" content="#faf8f3">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
     <script>(function(){try{var m=document.cookie.match(/(?:^|; )theme=(dark|light)/);var s=m?m[1]:localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
-    <link rel="preload" href="/assets/fonts/newsreader-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/archivo-normal-62-125-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
     <script type="application/ld+json">
     {
@@ -817,76 +816,70 @@
     </script>
 </head>
 <body class="bg-paper text-body antialiased">
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PW8CPWM6"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <a href="#main" class="skip-link">Skip to content</a>
-    <header id="nav" class="fixed top-0 inset-x-0 z-50 gilt-top border-b border-hairline nav-glass backdrop-blur-md">
-        <nav class="max-w-content mx-auto px-6 h-16 flex items-center justify-between relative" aria-label="Primary">
-            <a href="/" class="font-display text-ink text-xl tracking-tight" style="font-weight:500;">Mohd Shayan<span class="text-gold-deep">.</span></a>
-            <ul class="hidden lg:flex items-center gap-8">
-                <li><a href="/#about" class="nav-link">About</a></li>
-                <li><a href="/#ventures" class="nav-link">Ventures</a></li>
-                <li><a href="/#impact" class="nav-link">Impact</a></li>
-                <li><a href="/#recognition" class="nav-link">Recognition</a></li>
-                <li><a href="/#publications" class="nav-link">Research</a></li>
-                <li><a href="/#projects" class="nav-link">Work</a></li>
-                <li><a href="/blog/" class="nav-link active" aria-current="page">Blog</a></li>
-                <li><a href="/tools/" class="nav-link">Tools</a></li>
-            </ul>
-            <div class="flex items-center gap-3">
-                <button id="theme-toggle" class="text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Dark mode" aria-pressed="false">
-                    <svg class="icon text-sm" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
+    <header id="nav" class="site-head">
+        <div class="wrap head-row">
+            <a href="/" class="wordmark">Mohd Shayan</a>
+            <nav class="head-nav" aria-label="Primary">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#engine" class="nav-link">Neural engine</a>
+                <a href="/#projects" class="nav-link">Work</a>
+                <a href="/blog/" class="nav-link active" aria-current="page">Writing</a>
+                <a href="/tools/" class="nav-link">Tools</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="head-tools">
+                <button id="theme-toggle" class="icon-btn-round" aria-label="Dark mode" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" data-theme-icon><use href="/assets/icons.svg#i-moon"></use></svg>
                 </button>
-                <a href="/#contact" class="hidden lg:inline-flex btn-ink btn-ink-sm">Let's Talk</a>
-                <button id="menu-btn" class="lg:hidden text-ink w-10 h-10 grid place-items-center rounded-full border border-hairline hover:border-hairline-strong transition-colors" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+                <button id="menu-btn" class="icon-btn-round lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
                     <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
             </div>
-            <span id="progress" aria-hidden="true"></span>
-        </nav>
+        </div>
     </header>
-    <div id="drawer" class="fixed inset-x-0 top-[66px] bottom-0 z-40 lg:hidden">
-        <aside class="panel px-7 pt-6 pb-7 flex flex-col" role="dialog" aria-modal="true" aria-label="Navigation">
-            <nav class="flex flex-col">
-                <a href="/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Home</a>
-                <a href="/#about" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">About</a>
-                <a href="/#ventures" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Ventures</a>
-                <a href="/#impact" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Impact</a>
-                <a href="/#recognition" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Recognition</a>
-                <a href="/#publications" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Research</a>
-                <a href="/#projects" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Work</a>
-                <a href="/blog/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Blog</a>
-                <a href="/tools/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Tools</a>
-                <a href="/philanthropy/" class="drawer-link font-display text-ink text-[2rem] py-4 border-b border-hairline-soft" style="font-weight:400;">Philanthropy</a>
-            </nav>
-            <div class="mt-auto">
-                <a href="/#contact" class="drawer-link btn-ink w-full">Let's Talk</a>
-                <div class="drawer-link flex items-center gap-2 mt-6">
-                    <a href="mailto:contact@mohdshayan.com" class="social" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+    <div id="drawer" class="lg:hidden">
+        <div class="panel" role="dialog" aria-modal="true" aria-label="Navigation">
+            <div class="wrap pt-4 pb-10">
+                <nav class="drawer-nav">
+                    <a href="/" class="drawer-link">Home</a>
+                    <a href="/#about" class="drawer-link">About</a>
+                    <a href="/#engine" class="drawer-link">Neural engine</a>
+                    <a href="/#experience" class="drawer-link">Experience</a>
+                    <a href="/#ventures" class="drawer-link">Ventures</a>
+                    <a href="/#projects" class="drawer-link">Work</a>
+                    <a href="/blog/" class="drawer-link">Writing</a>
+                    <a href="/tools/" class="drawer-link">Tools</a>
+                    <a href="/philanthropy/" class="drawer-link">Philanthropy</a>
+                    <a href="/#contact" class="drawer-link">Contact</a>
+                </nav>
+                <p class="links mt-8">
+                    <a href="mailto:contact@mohdshayan.com" class="link drawer-link">Email</a>
+                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">LinkedIn</a>
+                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="link drawer-link">GitHub</a>
+                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="link drawer-link">Instagram</a>
+                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="link drawer-link">X</a>
+                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="link drawer-link">Reddit</a>
+                </p>
             </div>
-        </aside>
+        </div>
     </div>
     <main id="main">
-        <section class="page-head pb-8">
-            <div class="max-w-content mx-auto px-6">
+        <section class="page-head pb-10">
+            <div class="wrap">
                 
-                <h1 class="h2  balance reveal">Writing</h1>
-                <p class="lead mt-5 max-w-2xl reveal d1">Notes on engineering, AI, and building for the people technology leaves behind.</p>
+                <h1 class="h2  max-w-5xl balance">Writing</h1>
+                <p class="lead mt-6 max-w-3xl">Notes on engineering, AI, and building for people technology leaves out.</p>
             </div>
         </section>
         <section class="pb-24">
-            <div class="max-w-content mx-auto px-6">
+            <div class="wrap">
             <div class="blog-sort mt-4" hidden>
-                <label for="blog-sort" class="mono-meta text-muted">Sort by</label>
+                <label for="blog-sort" class="meta">Sort by</label>
                 <span class="select-wrap">
                     <select id="blog-sort" class="select">
                         <option value="newest">Newest first</option>
@@ -901,1157 +894,1128 @@
                 <p id="blog-sort-status" class="sr-only" aria-live="polite"></p>
             </div>
             <ul id="post-list" class="ruled-list border-t border-hairline mt-4">
-                <li class="reveal" data-date="2026-10-16" data-title="The regulation is a reducer" data-topic="Product &amp; Enterprise" data-minutes="6">
+                <li data-date="2026-10-16" data-title="The regulation is a reducer" data-topic="Product &amp; Enterprise" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">16 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">16 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-regulation-is-a-reducer/" class="sweep-link">The regulation is a reducer</a></h2>
+                            <h2 class="h3"><a href="/blog/the-regulation-is-a-reducer/" class="hover:underline underline-offset-4 decoration-1">The regulation is a reducer</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Dutyclock turns the drivers' hours rules into a pure function over a log of taps, with golden tests built from the regulator's own worked examples. What it shows is advisory, and it says so.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Rules Engines</span><span class="tag-chip">Regulation</span><span class="tag-chip">Android</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-10-15" data-title="Without a TO clause, every policy is public" data-topic="Backend Architecture" data-minutes="6">
+                <li data-date="2026-10-15" data-title="Without a TO clause, every policy is public" data-topic="Backend Architecture" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">15 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">15 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/policy-without-to-is-public/" class="sweep-link">Without a TO clause, every policy is public</a></h2>
+                            <h2 class="h3"><a href="/blog/policy-without-to-is-public/" class="hover:underline underline-offset-4 decoration-1">Without a TO clause, every policy is public</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A policy without a TO clause applies to PUBLIC, which includes anon. That made KabutarBaazi's listings and profiles readable with a curl and the key inside the APK.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Row-Level Security</span><span class="tag-chip">Supabase</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-10-14" data-title="The tuner subtracts its own drone" data-topic="Mobile &amp; Games" data-minutes="6">
+                <li data-date="2026-10-14" data-title="The tuner subtracts its own drone" data-topic="Mobile &amp; Games" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">14 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">14 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/tuner-subtracts-its-own-drone/" class="sweep-link">The tuner subtracts its own drone</a></h2>
+                            <h2 class="h3"><a href="/blog/tuner-subtracts-its-own-drone/" class="hover:underline underline-offset-4 decoration-1">The tuner subtracts its own drone</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A tuner that plays a drone through the speaker can hear itself louder than the player. Beatwheel cancels its own drone with a recursive least squares filter and shows beats near unison.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Signal Processing</span><span class="tag-chip">Audio</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-10-13" data-title="Two cards tell you nothing" data-topic="Security &amp; Cryptography" data-minutes="6">
+                <li data-date="2026-10-13" data-title="Two cards tell you nothing" data-topic="Security &amp; Cryptography" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">13 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/two-cards-tell-you-nothing/" class="sweep-link">Two cards tell you nothing</a></h2>
+                            <h2 class="h3"><a href="/blog/two-cards-tell-you-nothing/" class="hover:underline underline-offset-4 decoration-1">Two cards tell you nothing</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Keyfob splits a recovery phrase into guardian cards with Shamir sharing over the AES field. Below the threshold every phrase stays equally likely, and a test proves it from outside the app.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Cryptography</span><span class="tag-chip">Secret Sharing</span><span class="tag-chip">Android</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-10-12" data-title="An unsolvable puzzle cannot ship" data-topic="NLP &amp; Parsing" data-minutes="6">
+                <li data-date="2026-10-12" data-title="An unsolvable puzzle cannot ship" data-topic="NLP &amp; Parsing" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">12 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">12 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/unsolvable-puzzle-cannot-ship/" class="sweep-link">An unsolvable puzzle cannot ship</a></h2>
+                            <h2 class="h3"><a href="/blog/unsolvable-puzzle-cannot-ship/" class="hover:underline underline-offset-4 decoration-1">An unsolvable puzzle cannot ship</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Every puzzle in Axiom is a theorem checked by a 758-line kernel on the phone; before a release, tools/par.js runs the kernel's own solver over all 44 theorems and fails if one cannot be finished.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Natural Deduction</span><span class="tag-chip">Proof Checking</span><span class="tag-chip">Search</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-10-12" data-title="The agent never sees the DOM" data-topic="LLM Engineering" data-minutes="6">
+                <li data-date="2026-10-12" data-title="The agent never sees the DOM" data-topic="LLM Engineering" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">12 October 2026<br>6 min read</p>
+                        <p class="meta pt-1">12 October 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-agent-never-sees-the-dom/" class="sweep-link">The agent never sees the DOM</a></h2>
+                            <h2 class="h3"><a href="/blog/the-agent-never-sees-the-dom/" class="hover:underline underline-offset-4 decoration-1">The agent never sees the DOM</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Kamapathy hands an agent a bounded text view of a page, 4,000 characters and 40 controls by default, and a fixed set of routes. That view is a product decision with a budget.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">AI Agents</span><span class="tag-chip">Browser Automation</span><span class="tag-chip">Electron</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-26" data-title="The free tier is a lease" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-09-26" data-title="The free tier is a lease" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">26 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">26 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-free-tier-is-a-lease/" class="sweep-link">The free tier is a lease</a></h2>
+                            <h2 class="h3"><a href="/blog/the-free-tier-is-a-lease/" class="hover:underline underline-offset-4 decoration-1">The free tier is a lease</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">In June 2026 Oracle halved its Always Free Ampere allowance by editing a docs page, and over-limit instances were shut down. A free tier is a lease; place only what runs at half.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Oracle Cloud</span><span class="tag-chip">Free Tier</span><span class="tag-chip">LLM Serving</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-25" data-title="Capabilities in code, roles in rows" data-topic="Backend Architecture" data-minutes="6">
+                <li data-date="2026-09-25" data-title="Capabilities in code, roles in rows" data-topic="Backend Architecture" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">25 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">25 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/capabilities-in-code-roles-in-rows/" class="sweep-link">Capabilities in code, roles in rows</a></h2>
+                            <h2 class="h3"><a href="/blog/capabilities-in-code-roles-in-rows/" class="hover:underline underline-offset-4 decoration-1">Capabilities in code, roles in rows</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Permissions change with the code, so they live in code; roles change with a customer's org chart, so they live in rows. The deploy line is the test for which side each belongs on.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">RBAC</span><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Multi-tenant SaaS</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-24" data-title="A pipeline you cannot replay is a spreadsheet" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-09-24" data-title="A pipeline you cannot replay is a spreadsheet" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">24 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">24 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/pipeline-cannot-replay-spreadsheet/" class="sweep-link">A pipeline you cannot replay is a spreadsheet</a></h2>
+                            <h2 class="h3"><a href="/blog/pipeline-cannot-replay-spreadsheet/" class="hover:underline underline-offset-4 decoration-1">A pipeline you cannot replay is a spreadsheet</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The real product of a CRM is the history of state changes. If it cannot show the pipeline exactly as it stood at nine last Monday, every historical report is a reconstruction.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Data Modelling</span><span class="tag-chip">CRM</span><span class="tag-chip">Databases</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-23" data-title="Base fee takes six blocks to double" data-topic="Web3 &amp; DeFi" data-minutes="6">
+                <li data-date="2026-09-23" data-title="Base fee takes six blocks to double" data-topic="Web3 &amp; DeFi" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">23 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">23 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/base-fee-six-blocks-to-double/" class="sweep-link">Base fee takes six blocks to double</a></h2>
+                            <h2 class="h3"><a href="/blog/base-fee-six-blocks-to-double/" class="hover:underline underline-offset-4 decoration-1">Base fee takes six blocks to double</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">EIP-1559 caps the base fee change at 12.5 percent a block, so it needs about six blocks to double and twenty to rise tenfold. In that lag the tip is the whole auction.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Gas</span><span class="tag-chip">Ethereum</span><span class="tag-chip">Fee Markets</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-22" data-title="Write the page for two readers" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-09-22" data-title="Write the page for two readers" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">22 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">22 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/page-for-two-readers/" class="sweep-link">Write the page for two readers</a></h2>
+                            <h2 class="h3"><a href="/blog/page-for-two-readers/" class="hover:underline underline-offset-4 decoration-1">Write the page for two readers</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The 2026 evidence on llms.txt is in, and it says the file is barely read. Every crawler that matters reads the HTML and the structured data, so the work belongs in the page itself.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">SEO</span><span class="tag-chip">Static Sites</span><span class="tag-chip">AI Crawlers</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-21" data-title="A ticket is a promise with a clock" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-09-21" data-title="A ticket is a promise with a clock" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">21 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">21 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/ticket-promise-with-clock/" class="sweep-link">A ticket is a promise with a clock</a></h2>
+                            <h2 class="h3"><a href="/blog/ticket-promise-with-clock/" class="hover:underline underline-offset-4 decoration-1">A ticket is a promise with a clock</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Most SLA breaches are accounting failures: a clock paused by the wrong party, never resumed, or two running on one ticket. Give each state one clock and one actor who can stop it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Ticketing</span><span class="tag-chip">Service Desk</span><span class="tag-chip">State Machines</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-20" data-title="The price of leaving is not your problem" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-09-20" data-title="The price of leaving is not your problem" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">20 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">20 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/price-of-leaving-not-your-problem/" class="sweep-link">The price of leaving is not your problem</a></h2>
+                            <h2 class="h3"><a href="/blog/price-of-leaving-not-your-problem/" class="hover:underline underline-offset-4 decoration-1">The price of leaving is not your problem</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The EU Data Act bans cloud switching charges from January 2027, and the big providers already waive exit egress. For a small SaaS the exit bill never mattered; serving does.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Cloud Cost</span><span class="tag-chip">Egress</span><span class="tag-chip">EU Data Act</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-19" data-title="Which language your AI fails in" data-topic="Founding &amp; Impact" data-minutes="6">
+                <li data-date="2026-09-19" data-title="Which language your AI fails in" data-topic="Founding &amp; Impact" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">19 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">19 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/which-language-your-ai-fails-in/" class="sweep-link">Which language your AI fails in</a></h2>
+                            <h2 class="h3"><a href="/blog/which-language-your-ai-fails-in/" class="hover:underline underline-offset-4 decoration-1">Which language your AI fails in</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Building AI in India means shipping a product that works in English and fails quietly in the languages most users think in. Find and publish the failure languages before users do.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">AI Policy</span><span class="tag-chip">India</span><span class="tag-chip">Evaluation</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-18" data-title="The package everyone imports" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-09-18" data-title="The package everyone imports" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">18 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">18 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-package-everyone-imports/" class="sweep-link">The package everyone imports</a></h2>
+                            <h2 class="h3"><a href="/blog/the-package-everyone-imports/" class="hover:underline underline-offset-4 decoration-1">The package everyone imports</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">In a Turborepo monorepo, CI time is set by the few packages that change often and are imported everywhere: a task's cache key includes every dependency's hash. Find and split them.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Turborepo</span><span class="tag-chip">Monorepos</span><span class="tag-chip">CI</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-18" data-title="You pay for the context every turn" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2026-09-18" data-title="You pay for the context every turn" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">18 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">18 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/pay-for-context-every-turn/" class="sweep-link">You pay for the context every turn</a></h2>
+                            <h2 class="h3"><a href="/blog/pay-for-context-every-turn/" class="hover:underline underline-offset-4 decoration-1">You pay for the context every turn</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">In a retrieval chat the bill is input tokens: every turn resends the prompt, passages and history while the model writes a few hundred back. One ratio shows where the cost is.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Cost</span><span class="tag-chip">Prompt Caching</span><span class="tag-chip">RAG</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-17" data-title="The test that reads another tenant's rows" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-09-17" data-title="The test that reads another tenant's rows" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">17 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">17 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/test-that-reads-another-tenant/" class="sweep-link">The test that reads another tenant's rows</a></h2>
+                            <h2 class="h3"><a href="/blog/test-that-reads-another-tenant/" class="hover:underline underline-offset-4 decoration-1">The test that reads another tenant's rows</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Tenant isolation in a shared Postgres schema is only as trustworthy as the test that tries to break it. A generated probe turns a convention into a property CI enforces.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Multi-tenant SaaS</span><span class="tag-chip">Testing</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-17" data-title="Every external call is a handover" data-topic="Web3 &amp; DeFi" data-minutes="6">
+                <li data-date="2026-09-17" data-title="Every external call is a handover" data-topic="Web3 &amp; DeFi" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">17 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">17 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/every-external-call-is-a-handover/" class="sweep-link">Every external call is a handover</a></h2>
+                            <h2 class="h3"><a href="/blog/every-external-call-is-a-handover/" class="hover:underline underline-offset-4 decoration-1">Every external call is a handover</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Reentrancy is a symptom. The event underneath is control leaving your contract while state is half-written. Count those moments per function and audit the count.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Solidity</span><span class="tag-chip">Security</span><span class="tag-chip">Audits</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-16" data-title="The fifth custom field is a table" data-topic="Product &amp; Enterprise" data-minutes="6">
+                <li data-date="2026-09-16" data-title="The fifth custom field is a table" data-topic="Product &amp; Enterprise" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">16 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">16 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/fifth-custom-field-table/" class="sweep-link">The fifth custom field is a table</a></h2>
+                            <h2 class="h3"><a href="/blog/fifth-custom-field-table/" class="hover:underline underline-offset-4 decoration-1">The fifth custom field is a table</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Custom fields postpone a data model decision, and vendors sell the ceiling as a feature. Fields that are filled together and empty together are a table waiting to be named.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Data Modelling</span><span class="tag-chip">CRM</span><span class="tag-chip">PostgreSQL</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-15" data-title="Two dials on the rate limiter" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-09-15" data-title="Two dials on the rate limiter" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">15 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">15 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/two-dials-on-the-rate-limiter/" class="sweep-link">Two dials on the rate limiter</a></h2>
+                            <h2 class="h3"><a href="/blog/two-dials-on-the-rate-limiter/" class="hover:underline underline-offset-4 decoration-1">Two dials on the rate limiter</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A per-tenant limit stops tenants hurting each other; a per-principal limit stops one bug hurting you. They come from different numbers, and one dial with one number gives neither.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Rate Limiting</span><span class="tag-chip">API Design</span><span class="tag-chip">Multi-tenant SaaS</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-14" data-title="Postgres counts processes, not requests" data-topic="Backend Architecture" data-minutes="6">
+                <li data-date="2026-09-14" data-title="Postgres counts processes, not requests" data-topic="Backend Architecture" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">14 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">14 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/postgres-counts-processes-not-requests/" class="sweep-link">Postgres counts processes, not requests</a></h2>
+                            <h2 class="h3"><a href="/blog/postgres-counts-processes-not-requests/" class="hover:underline underline-offset-4 decoration-1">Postgres counts processes, not requests</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Connection exhaustion under serverless is a topology problem. Postgres runs one backend per connection, every instance carries a pool, and the platform sets the instance count.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Serverless</span><span class="tag-chip">Next.js</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-13" data-title="The text never leaves the phone" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-09-13" data-title="The text never leaves the phone" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">13 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/text-never-leaves-the-phone/" class="sweep-link">The text never leaves the phone</a></h2>
+                            <h2 class="h3"><a href="/blog/text-never-leaves-the-phone/" class="hover:underline underline-offset-4 decoration-1">The text never leaves the phone</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">deAIfy strips the tells of machine writing on the device and calls a model only with the user's own key. Making that the default, not the fallback, changes three things at once.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Privacy</span><span class="tag-chip">React Native</span><span class="tag-chip">On-Device</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-13" data-title="The backflow ratio finds your fake stages" data-topic="Product &amp; Enterprise" data-minutes="6">
+                <li data-date="2026-09-13" data-title="The backflow ratio finds your fake stages" data-topic="Product &amp; Enterprise" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">13 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/backflow-ratio-fake-stages/" class="sweep-link">The backflow ratio finds your fake stages</a></h2>
+                            <h2 class="h3"><a href="/blog/backflow-ratio-fake-stages/" class="hover:underline underline-offset-4 decoration-1">The backflow ratio finds your fake stages</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A pipeline stage should record a fact proven about a deal. When deals keep moving backwards out of a stage, it was recording a mood, and the proof is in a table every CRM keeps.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">CRM</span><span class="tag-chip">Sales Pipelines</span><span class="tag-chip">Data Modelling</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-12" data-title="Idempotency keys pointed the other way" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-09-12" data-title="Idempotency keys pointed the other way" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">12 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">12 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/idempotency-keys-pointed-other-way/" class="sweep-link">Idempotency keys pointed the other way</a></h2>
+                            <h2 class="h3"><a href="/blog/idempotency-keys-pointed-other-way/" class="hover:underline underline-offset-4 decoration-1">Idempotency keys pointed the other way</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A payment API's idempotency key and a gate's anti-replay check are the same primitive with opposite second answers. Seen as one mechanism, the design collapses to two questions.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">API Design</span><span class="tag-chip">Idempotency</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-11" data-title="Your upload key is disposable" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-09-11" data-title="Your upload key is disposable" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">11 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">11 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/upload-key-is-disposable/" class="sweep-link">Your upload key is disposable</a></h2>
+                            <h2 class="h3"><a href="/blog/upload-key-is-disposable/" class="hover:underline underline-offset-4 decoration-1">Your upload key is disposable</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Under Play App Signing the two keys are different classes: the upload key proves you are you and can be reset; the signing key is what devices trust. In 2026 the split sharpened.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Release Engineering</span><span class="tag-chip">Post-Quantum</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-11" data-title="The part of your schema no grammar checks" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-09-11" data-title="The part of your schema no grammar checks" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">11 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">11 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/schema-no-grammar-checks/" class="sweep-link">The part of your schema no grammar checks</a></h2>
+                            <h2 class="h3"><a href="/blog/schema-no-grammar-checks/" class="hover:underline underline-offset-4 decoration-1">The part of your schema no grammar checks</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A JSON Schema is compiled to a grammar for constrained decoding, and several keywords cannot survive the compilation. Know which, and validate that residue after decoding.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Structured Output</span><span class="tag-chip">JSON Schema</span><span class="tag-chip">Validation</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-10" data-title="The spread that survives the fees" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2026-09-10" data-title="The spread that survives the fees" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">10 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">10 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/spread-that-survives-the-fees/" class="sweep-link">The spread that survives the fees</a></h2>
+                            <h2 class="h3"><a href="/blog/spread-that-survives-the-fees/" class="hover:underline underline-offset-4 decoration-1">The spread that survives the fees</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Most cross-venue spreads a detector flags are gross spreads. After two taker fees, two slippage terms, transfer cost and decay, the number that matters is what survives.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Arbitrage</span><span class="tag-chip">Market Microstructure</span><span class="tag-chip">Shayanomaly</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-09" data-title="Glamsterdam removes the relay, not the builder" data-topic="Web3 &amp; DeFi" data-minutes="6">
+                <li data-date="2026-09-09" data-title="Glamsterdam removes the relay, not the builder" data-topic="Web3 &amp; DeFi" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">9 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">9 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/epbs-removes-relay-not-builder/" class="sweep-link">Glamsterdam removes the relay, not the builder</a></h2>
+                            <h2 class="h3"><a href="/blog/epbs-removes-relay-not-builder/" class="hover:underline underline-offset-4 decoration-1">Glamsterdam removes the relay, not the builder</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">ePBS deletes the relay as a trusted party and makes the builder's payment unconditional. The builder still sees every bundle, and gains an in-protocol way to drop the block.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">MEV</span><span class="tag-chip">Ethereum</span><span class="tag-chip">Glamsterdam</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-09" data-title="The engine cannot see the screen" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-09-09" data-title="The engine cannot see the screen" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">9 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">9 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/engine-cannot-see-the-screen/" class="sweep-link">The engine cannot see the screen</a></h2>
+                            <h2 class="h3"><a href="/blog/engine-cannot-see-the-screen/" class="hover:underline underline-offset-4 decoration-1">The engine cannot see the screen</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A rules engine that compiles without the game framework is the cheapest anti-cheat, test suite and replay system you can build. Turup Chaal's is plain C#; the rest followed.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Unity</span><span class="tag-chip">Architecture</span><span class="tag-chip">Testing</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-08" data-title="The install script is the attack" data-topic="Security &amp; Cryptography" data-minutes="6">
+                <li data-date="2026-09-08" data-title="The install script is the attack" data-topic="Security &amp; Cryptography" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">8 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/install-script-is-the-attack/" class="sweep-link">The install script is the attack</a></h2>
+                            <h2 class="h3"><a href="/blog/install-script-is-the-attack/" class="hover:underline underline-offset-4 decoration-1">The install script is the attack</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Every big package compromise since 2018 has used one mechanism: code that runs at install time with your credentials. Count those scripts in every lockfile and drive them to zero.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Supply Chain</span><span class="tag-chip">Npm</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-08" data-title="Five order books, one frame budget" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-09-08" data-title="Five order books, one frame budget" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">8 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/five-order-books-one-frame-budget/" class="sweep-link">Five order books, one frame budget</a></h2>
+                            <h2 class="h3"><a href="/blog/five-order-books-one-frame-budget/" class="hover:underline underline-offset-4 decoration-1">Five order books, one frame budget</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A terminal on five venues receives more order-book updates than it can paint; rendering per message freezes the tab when a trader needs it. The unit of work is the frame.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">WebSockets</span><span class="tag-chip">Realtime</span><span class="tag-chip">Frontend Performance</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-07" data-title="Stateless tokens still need a kill switch" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-09-07" data-title="Stateless tokens still need a kill switch" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">7 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">7 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/stateless-tokens-kill-switch/" class="sweep-link">Stateless tokens still need a kill switch</a></h2>
+                            <h2 class="h3"><a href="/blog/stateless-tokens-kill-switch/" class="hover:underline underline-offset-4 decoration-1">Stateless tokens still need a kill switch</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Every token system has a revocation lag, and a JWT sets it to the token lifetime. Write the allowed lag down per endpoint class and the stateless debate turns into arithmetic.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Authentication</span><span class="tag-chip">JWT</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-07" data-title="The gap between signing and verifying" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-09-07" data-title="The gap between signing and verifying" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">7 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">7 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/gap-between-signing-verifying/" class="sweep-link">The gap between signing and verifying</a></h2>
+                            <h2 class="h3"><a href="/blog/gap-between-signing-verifying/" class="hover:underline underline-offset-4 decoration-1">The gap between signing and verifying</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Signature checks fail far more often from re-serialisation than from cryptography: the sender signed one byte string and the receiver re-encoded it into another before checking.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Security</span><span class="tag-chip">Signing</span><span class="tag-chip">Webhooks</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-06" data-title="Treat the model like a game client" data-topic="LLM Engineering" data-minutes="6">
+                <li data-date="2026-09-06" data-title="Treat the model like a game client" data-topic="LLM Engineering" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">6 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">6 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/treat-the-model-like-a-client/" class="sweep-link">Treat the model like a game client</a></h2>
+                            <h2 class="h3"><a href="/blog/treat-the-model-like-a-client/" class="hover:underline underline-offset-4 decoration-1">Treat the model like a game client</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">An agent's tool calls are intents from a client you do not control. Games solved that years ago: validate every intent on the host, and send each client only what it may see.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Agents</span><span class="tag-chip">Tool Use</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-06" data-title="The key that is never assembled" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-09-06" data-title="The key that is never assembled" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">6 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">6 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/key-never-assembled/" class="sweep-link">The key that is never assembled</a></h2>
+                            <h2 class="h3"><a href="/blog/key-never-assembled/" class="hover:underline underline-offset-4 decoration-1">The key that is never assembled</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Shamir rebuilds the private key in one process every time you sign, so it protects the key at rest and abandons it when it matters. Threshold signatures never assemble it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Cryptography</span><span class="tag-chip">MPC</span><span class="tag-chip">Wallets</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-05" data-title="The hand you were never dealt" data-topic="Mobile &amp; Games" data-minutes="2">
+                <li data-date="2026-09-05" data-title="The hand you were never dealt" data-topic="Mobile &amp; Games" data-minutes="2">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">5 September 2026<br>2 min read</p>
+                        <p class="meta pt-1">5 September 2026<br>2 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-hand-you-were-never-dealt/" class="sweep-link">The hand you were never dealt</a></h2>
+                            <h2 class="h3"><a href="/blog/the-hand-you-were-never-dealt/" class="hover:underline underline-offset-4 decoration-1">The hand you were never dealt</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">How Turup Chaal stops card-game cheating by construction. The host validates every move and never sends a client a card it should not know about.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Multiplayer</span><span class="tag-chip">Unity</span><span class="tag-chip">Anti-cheat</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-05" data-title="An app with no server has no outages" data-topic="Mobile &amp; Games" data-minutes="6">
+                <li data-date="2026-09-05" data-title="An app with no server has no outages" data-topic="Mobile &amp; Games" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">5 September 2026<br>6 min read</p>
+                        <p class="meta pt-1">5 September 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/app-with-no-server-no-outages/" class="sweep-link">An app with no server has no outages</a></h2>
+                            <h2 class="h3"><a href="/blog/app-with-no-server-no-outages/" class="hover:underline underline-offset-4 decoration-1">An app with no server has no outages</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Habits keeps every record in a Room database on the phone: no account, no sync, no backend. That removes whole categories of work and two things users want. Pricing both sides.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Offline-First</span><span class="tag-chip">Product Strategy</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-04" data-title="A widget is a photograph of your app" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-09-04" data-title="A widget is a photograph of your app" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">4 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">4 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/widget-is-a-photograph-of-your-app/" class="sweep-link">A widget is a photograph of your app</a></h2>
+                            <h2 class="h3"><a href="/blog/widget-is-a-photograph-of-your-app/" class="hover:underline underline-offset-4 decoration-1">A widget is a photograph of your app</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A home-screen widget is not a running view; it is a picture the launcher shows until you send a new one. Design for the age of the picture, not for the code that drew it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Jetpack Glance</span><span class="tag-chip">UX</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-03" data-title="The keys only I hold" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2026-09-03" data-title="The keys only I hold" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">3 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">3 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-keys-only-i-hold/" class="sweep-link">The keys only I hold</a></h2>
+                            <h2 class="h3"><a href="/blog/the-keys-only-i-hold/" class="hover:underline underline-offset-4 decoration-1">The keys only I hold</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">For an engineer-founder the dangerous list is not the tasks only they can do but the credentials only they hold. Delegate by irreversibility, not by how often a key is used.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Founding</span><span class="tag-chip">Security</span><span class="tag-chip">Android</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-02" data-title="Every paper has one load-bearing number" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2026-09-02" data-title="Every paper has one load-bearing number" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">2 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">2 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/every-paper-load-bearing-number/" class="sweep-link">Every paper has one load-bearing number</a></h2>
+                            <h2 class="h3"><a href="/blog/every-paper-load-bearing-number/" class="hover:underline underline-offset-4 decoration-1">Every paper has one load-bearing number</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A paper's claim rests on one number that, a fifth worse, would have sunk it. Find that number first, ask four questions about how it was measured, and read the rest as context.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Research</span><span class="tag-chip">Reading Papers</span><span class="tag-chip">Evaluation</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-02" data-title="When a custom CRM is the wrong answer" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-09-02" data-title="When a custom CRM is the wrong answer" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">2 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">2 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/custom-crm-wrong-answer/" class="sweep-link">When a custom CRM is the wrong answer</a></h2>
+                            <h2 class="h3"><a href="/blog/custom-crm-wrong-answer/" class="hover:underline underline-offset-4 decoration-1">When a custom CRM is the wrong answer</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">I build CRMs for a living. Most teams should not hire me. A custom CRM is justified by one missing verb, never by the price on the vendor's page.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">CRM</span><span class="tag-chip">Build Vs Buy</span><span class="tag-chip">Contract Work</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-09-01" data-title="An escrow bot that cannot see faces" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-09-01" data-title="An escrow bot that cannot see faces" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">1 September 2026<br>5 min read</p>
+                        <p class="meta pt-1">1 September 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/escrow-bot-cannot-see-faces/" class="sweep-link">An escrow bot that cannot see faces</a></h2>
+                            <h2 class="h3"><a href="/blog/escrow-bot-cannot-see-faces/" class="hover:underline underline-offset-4 decoration-1">An escrow bot that cannot see faces</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Anonymity in a mediated trade is not a property of the transport. It is a property of one table, the map from a relayed message to its sender, and every feature is judged by it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Telegram</span><span class="tag-chip">Privacy</span><span class="tag-chip">System Design</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-31" data-title="Play reads your manifest before your users do" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-08-31" data-title="Play reads your manifest before your users do" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">31 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">31 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/play-reads-your-manifest-first/" class="sweep-link">Play reads your manifest before your users do</a></h2>
+                            <h2 class="h3"><a href="/blog/play-reads-your-manifest-first/" class="hover:underline underline-offset-4 decoration-1">Play reads your manifest before your users do</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Every permission line in an Android manifest is a promise Google Play reviews before a user sees the app, with less context than the user has. The account carries the risk.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Google Play</span><span class="tag-chip">Release Engineering</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-30" data-title="One percent of users cannot tell you much" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-08-30" data-title="One percent of users cannot tell you much" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">30 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">30 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/one-percent-cannot-tell-you-much/" class="sweep-link">One percent of users cannot tell you much</a></h2>
+                            <h2 class="h3"><a href="/blog/one-percent-cannot-tell-you-much/" class="hover:underline underline-offset-4 decoration-1">One percent of users cannot tell you much</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A staged rollout is a statistical test, and at one percent the sample is too small to see the crash-rate rise Play penalises. Write each halt rule from what the stage can detect.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Staged Rollouts</span><span class="tag-chip">Release Engineering</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-29" data-title="An AMM is a limit order you cannot cancel" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2026-08-29" data-title="An AMM is a limit order you cannot cancel" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">29 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">29 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/amm-limit-order-cannot-cancel/" class="sweep-link">An AMM is a limit order you cannot cancel</a></h2>
+                            <h2 class="h3"><a href="/blog/amm-limit-order-cannot-cancel/" class="hover:underline underline-offset-4 decoration-1">An AMM is a limit order you cannot cancel</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A constant-product pool is a continuum of resting limit orders, and the liquidity provider's defining disadvantage is that none of them can be pulled when the price moves.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">AMM</span><span class="tag-chip">DeFi</span><span class="tag-chip">Market Making</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-28" data-title="Eight apps and one release spine" data-topic="Mobile &amp; Games" data-minutes="6">
+                <li data-date="2026-08-28" data-title="Eight apps and one release spine" data-topic="Mobile &amp; Games" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">28 August 2026<br>6 min read</p>
+                        <p class="meta pt-1">28 August 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/eight-apps-one-release-spine/" class="sweep-link">Eight apps and one release spine</a></h2>
+                            <h2 class="h3"><a href="/blog/eight-apps-one-release-spine/" class="hover:underline underline-offset-4 decoration-1">Eight apps and one release spine</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A portfolio of small apps is only cheaper than one big app if shipping each costs almost nothing. Play charges that cost per app, per year; a shared release system pays it once.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Release Engineering</span><span class="tag-chip">Product Strategy</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-27" data-title="The first thing a quantised model forgets" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2026-08-27" data-title="The first thing a quantised model forgets" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">27 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">27 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/first-thing-quantised-model-forgets/" class="sweep-link">The first thing a quantised model forgets</a></h2>
+                            <h2 class="h3"><a href="/blog/first-thing-quantised-model-forgets/" class="hover:underline underline-offset-4 decoration-1">The first thing a quantised model forgets</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Quantised models recover over 99 percent of accuracy on average, and the average hides where the loss lands. A canary set from the classes that fail first should choose the format.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Quantisation</span><span class="tag-chip">Inference</span><span class="tag-chip">Evaluation</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-21" data-title="A citation is a claim about a passage" data-topic="LLM Engineering" data-minutes="6">
+                <li data-date="2026-08-21" data-title="A citation is a claim about a passage" data-topic="LLM Engineering" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">21 August 2026<br>6 min read</p>
+                        <p class="meta pt-1">21 August 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/citation-is-a-claim/" class="sweep-link">A citation is a claim about a passage</a></h2>
+                            <h2 class="h3"><a href="/blog/citation-is-a-claim/" class="hover:underline underline-offset-4 decoration-1">A citation is a claim about a passage</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A citation marker asserts that this passage supports this sentence, and it fails on its own schedule. Make the model commit to spans, check them outside the model, drop the rest.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">RAG</span><span class="tag-chip">Grounding</span><span class="tag-chip">Citations</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-18" data-title="On Solana the caller writes your argument list" data-topic="Web3 &amp; DeFi" data-minutes="6">
+                <li data-date="2026-08-18" data-title="On Solana the caller writes your argument list" data-topic="Web3 &amp; DeFi" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">18 August 2026<br>6 min read</p>
+                        <p class="meta pt-1">18 August 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/solana-caller-writes-argument-list/" class="sweep-link">On Solana the caller writes your argument list</a></h2>
+                            <h2 class="h3"><a href="/blog/solana-caller-writes-argument-list/" class="hover:underline underline-offset-4 decoration-1">On Solana the caller writes your argument list</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">An EVM contract reads its own storage; a Solana program is handed every account it touches by the caller, so the account list is untrusted input. Count what you accept unchecked.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Solana</span><span class="tag-chip">Anchor</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-15" data-title="Chain of thought is the memory transformers lack" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-08-15" data-title="Chain of thought is the memory transformers lack" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">15 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">15 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/chain-of-thought-memory-transformers-lack/" class="sweep-link">Chain of thought is the memory transformers lack</a></h2>
+                            <h2 class="h3"><a href="/blog/chain-of-thought-memory-transformers-lack/" class="hover:underline underline-offset-4 decoration-1">Chain of thought is the memory transformers lack</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A fixed-depth transformer has no working memory that grows with the input, so it cannot recognise regular languages at any length. Chain of thought writes that memory as tokens.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Transformers</span><span class="tag-chip">Chain Of Thought</span><span class="tag-chip">Formal Languages</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-12" data-title="A liquidation is a race funded by the loser" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2026-08-12" data-title="A liquidation is a race funded by the loser" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">12 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">12 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/liquidation-race-funded-by-loser/" class="sweep-link">A liquidation is a race funded by the loser</a></h2>
+                            <h2 class="h3"><a href="/blog/liquidation-race-funded-by-loser/" class="hover:underline underline-offset-4 decoration-1">A liquidation is a race funded by the loser</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">On Aave the liquidation bonus comes out of the borrower's collateral, so the race only runs when the bonus beats gas. Below that line positions rot into bad debt.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Aave</span><span class="tag-chip">DeFi</span><span class="tag-chip">Liquidations</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-11" data-title="What a student workshop actually rewards" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-08-11" data-title="What a student workshop actually rewards" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">11 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">11 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/student-workshop-actually-rewards/" class="sweep-link">What a student workshop actually rewards</a></h2>
+                            <h2 class="h3"><a href="/blog/student-workshop-actually-rewards/" class="hover:underline underline-offset-4 decoration-1">What a student workshop actually rewards</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The ACL 2026 Student Research Workshop took 130 of 402 submissions. Its public process says what it selects for: one thing proved, one measured, one related to the field.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Research</span><span class="tag-chip">ACL</span><span class="tag-chip">Writing</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-08-05" data-title="Your backtest saw the next tick" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2026-08-05" data-title="Your backtest saw the next tick" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">5 August 2026<br>5 min read</p>
+                        <p class="meta pt-1">5 August 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/backtest-saw-the-next-tick/" class="sweep-link">Your backtest saw the next tick</a></h2>
+                            <h2 class="h3"><a href="/blog/backtest-saw-the-next-tick/" class="hover:underline underline-offset-4 decoration-1">Your backtest saw the next tick</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Most leakage in time-ordered data is not a leaked column but a leaked clock. Features joined by when an event happened, not when your system could have known it, leak the future.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Evaluation</span><span class="tag-chip">Data Leakage</span><span class="tag-chip">Time Series</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-22" data-title="The kernel you share with a stranger" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-07-22" data-title="The kernel you share with a stranger" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">22 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">22 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/kernel-shared-with-a-stranger/" class="sweep-link">The kernel you share with a stranger</a></h2>
+                            <h2 class="h3"><a href="/blog/kernel-shared-with-a-stranger/" class="hover:underline underline-offset-4 decoration-1">The kernel you share with a stranger</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A container is a process in a costume; it shares the host kernel with everything else on the box, so its isolation is the kernel's bug count. Author and lifetime pick the boundary.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Firecracker</span><span class="tag-chip">Sandboxing</span><span class="tag-chip">AI Agents</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-18" data-title="The last passage that mattered" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2026-07-18" data-title="The last passage that mattered" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">18 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">18 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-last-passage-that-mattered/" class="sweep-link">The last passage that mattered</a></h2>
+                            <h2 class="h3"><a href="/blog/the-last-passage-that-mattered/" class="hover:underline underline-offset-4 decoration-1">The last passage that mattered</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Retrieval depth is set by feel and never touched, yet every extra passage is prefill and latency on every turn. Measure the rank of the last passage an answer used, then set k.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">RAG</span><span class="tag-chip">Retrieval</span><span class="tag-chip">Latency</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-14" data-title="What happens when you stop giving" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2026-07-14" data-title="What happens when you stop giving" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">14 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">14 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-happens-when-you-stop/" class="sweep-link">What happens when you stop giving</a></h2>
+                            <h2 class="h3"><a href="/blog/what-happens-when-you-stop/" class="hover:underline underline-offset-4 decoration-1">What happens when you stop giving</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Engineers give the way they ship: pilots, dashboards, scale. Children's needs recur, and the damage is done by a gift that stops. The first question is about the month after.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Philanthropy</span><span class="tag-chip">Founding</span><span class="tag-chip">Children</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-11" data-title="Kubernetes is a payroll decision" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-07-11" data-title="Kubernetes is a payroll decision" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">11 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">11 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/kubernetes-is-a-payroll-decision/" class="sweep-link">Kubernetes is a payroll decision</a></h2>
+                            <h2 class="h3"><a href="/blog/kubernetes-is-a-payroll-decision/" class="hover:underline underline-offset-4 decoration-1">Kubernetes is a payroll decision</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">For a team of a few engineers, the cost of Kubernetes is not compute. It is a second product with its own release train, and the question is who gets paged for it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Kubernetes</span><span class="tag-chip">Small Teams</span><span class="tag-chip">Operations</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-08" data-title="Your migration tool does not know about locks" data-topic="Backend Architecture" data-minutes="6">
+                <li data-date="2026-07-08" data-title="Your migration tool does not know about locks" data-topic="Backend Architecture" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 July 2026<br>6 min read</p>
+                        <p class="meta pt-1">8 July 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/migration-tool-does-not-know-locks/" class="sweep-link">Your migration tool does not know about locks</a></h2>
+                            <h2 class="h3"><a href="/blog/migration-tool-does-not-know-locks/" class="hover:underline underline-offset-4 decoration-1">Your migration tool does not know about locks</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Prisma and Drizzle run the SQL you give them and neither sets a lock timeout. The danger of a migration is the lock it takes and the queue behind it, not the size of the change.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Migrations</span><span class="tag-chip">Prisma</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-06" data-title="When the host leaves the table" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-07-06" data-title="When the host leaves the table" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">6 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">6 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/when-the-host-leaves-the-table/" class="sweep-link">When the host leaves the table</a></h2>
+                            <h2 class="h3"><a href="/blog/when-the-host-leaves-the-table/" class="hover:underline underline-offset-4 decoration-1">When the host leaves the table</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Host-authoritative multiplayer has one weakness: the match lives in one player's process. Per-player secrecy and host migration pull in opposite directions. Choose on purpose.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Multiplayer</span><span class="tag-chip">Photon</span><span class="tag-chip">Netcode</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-05" data-title="A book that looks alive can be dead" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2026-07-05" data-title="A book that looks alive can be dead" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">5 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">5 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/book-that-looks-alive/" class="sweep-link">A book that looks alive can be dead</a></h2>
+                            <h2 class="h3"><a href="/blog/book-that-looks-alive/" class="hover:underline underline-offset-4 decoration-1">A book that looks alive can be dead</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A local order book fed by WebSocket deltas keeps updating while being wrong. One dropped message desynchronises every level it touched, and a live stream proves nothing.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">WebSockets</span><span class="tag-chip">Order Books</span><span class="tag-chip">CCXT</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-07-04" data-title="What survives a pg_dump" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-07-04" data-title="What survives a pg_dump" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">4 July 2026<br>5 min read</p>
+                        <p class="meta pt-1">4 July 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-survives-pg-dump/" class="sweep-link">What survives a pg_dump</a></h2>
+                            <h2 class="h3"><a href="/blog/what-survives-pg-dump/" class="hover:underline underline-offset-4 decoration-1">What survives a pg_dump</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Disk encryption defends against a stolen drive; databases are breached by a dump run with the app's own credentials. Sort each column by whether it stays unreadable in that dump.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Encryption</span><span class="tag-chip">Threat Modelling</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-06-19" data-title="Two models your eval cannot tell apart" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2026-06-19" data-title="Two models your eval cannot tell apart" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">19 June 2026<br>5 min read</p>
+                        <p class="meta pt-1">19 June 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/two-models-eval-cannot-tell-apart/" class="sweep-link">Two models your eval cannot tell apart</a></h2>
+                            <h2 class="h3"><a href="/blog/two-models-eval-cannot-tell-apart/" class="hover:underline underline-offset-4 decoration-1">Two models your eval cannot tell apart</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A benchmark's item count sets its resolution. On HumanEval a six-point gap between two models is a tie, and most leaderboard gaps are smaller than that.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Evaluation</span><span class="tag-chip">Statistics</span><span class="tag-chip">Benchmarks</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-06-12" data-title="Estimates are a count of open questions" data-topic="Product &amp; Enterprise" data-minutes="6">
+                <li data-date="2026-06-12" data-title="Estimates are a count of open questions" data-topic="Product &amp; Enterprise" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">12 June 2026<br>6 min read</p>
+                        <p class="meta pt-1">12 June 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/estimates-count-open-questions/" class="sweep-link">Estimates are a count of open questions</a></h2>
+                            <h2 class="h3"><a href="/blog/estimates-count-open-questions/" class="hover:underline underline-offset-4 decoration-1">Estimates are a count of open questions</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Estimation error comes from the questions nobody asked, not from optimism about visible work. Price the questions, not the features; no fixed price while the client's stay open.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Contract Work</span><span class="tag-chip">Estimation</span><span class="tag-chip">Consulting</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-06-07" data-title="What the letters after my name owe" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2026-06-07" data-title="What the letters after my name owe" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">7 June 2026<br>5 min read</p>
+                        <p class="meta pt-1">7 June 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-the-letters-owe/" class="sweep-link">What the letters after my name owe</a></h2>
+                            <h2 class="h3"><a href="/blog/what-the-letters-owe/" class="hover:underline underline-offset-4 decoration-1">What the letters after my name owe</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Postnominals like FRSA and FRGS are read as credentials, and they are not. Both societies began by owning a problem, and a fellowship is what the fellow owes that problem.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Fellowships</span><span class="tag-chip">History</span><span class="tag-chip">Philanthropy</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-06-06" data-title="Four parsers, one grammar, no winner" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-06-06" data-title="Four parsers, one grammar, no winner" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">6 June 2026<br>5 min read</p>
+                        <p class="meta pt-1">6 June 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/four-parsers-one-grammar/" class="sweep-link">Four parsers, one grammar, no winner</a></h2>
+                            <h2 class="h3"><a href="/blog/four-parsers-one-grammar/" class="hover:underline underline-offset-4 decoration-1">Four parsers, one grammar, no winner</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">CYK, Earley, LR(1) and recursive descent are usually ranked by asymptotic cost, which is the wrong axis. The right axes are how often the grammar changes and how ambiguous it is.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Parsing</span><span class="tag-chip">Structured Output</span><span class="tag-chip">Algorithms</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-31" data-title="Drift is a speed problem" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-05-31" data-title="Drift is a speed problem" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">31 May 2026<br>5 min read</p>
+                        <p class="meta pt-1">31 May 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/drift-is-a-speed-problem/" class="sweep-link">Drift is a speed problem</a></h2>
+                            <h2 class="h3"><a href="/blog/drift-is-a-speed-problem/" class="hover:underline underline-offset-4 decoration-1">Drift is a speed problem</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Drift is treated as a discipline failure: someone touched the console. It is a race. People use the console when code is slower than the emergency, so the fix is in the pipeline.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Terraform</span><span class="tag-chip">Infrastructure As Code</span><span class="tag-chip">Cloud</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-15" data-title="The agreement ceiling is not a ceiling" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2026-05-15" data-title="The agreement ceiling is not a ceiling" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">15 May 2026<br>5 min read</p>
+                        <p class="meta pt-1">15 May 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/agreement-ceiling-not-a-ceiling/" class="sweep-link">The agreement ceiling is not a ceiling</a></h2>
+                            <h2 class="h3"><a href="/blog/agreement-ceiling-not-a-ceiling/" class="hover:underline underline-offset-4 decoration-1">The agreement ceiling is not a ceiling</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Folk wisdom says a model cannot beat inter-annotator agreement. It can, because agreement compares two noisy people while the model is scored against a majority better than either.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Labelling</span><span class="tag-chip">Data Quality</span><span class="tag-chip">Statistics</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-13" data-title="Price the outage, not the hour" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2026-05-13" data-title="Price the outage, not the hour" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 May 2026<br>5 min read</p>
+                        <p class="meta pt-1">13 May 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/price-the-outage-not-hour/" class="sweep-link">Price the outage, not the hour</a></h2>
+                            <h2 class="h3"><a href="/blog/price-the-outage-not-hour/" class="hover:underline underline-offset-4 decoration-1">Price the outage, not the hour</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">For infrastructure and security work the hour is the wrong unit. The client is buying a lower probability of an expensive failure, which is what an insurer sells, with arithmetic.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Pricing</span><span class="tag-chip">Consulting</span><span class="tag-chip">Reliability</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-07" data-title="What hardware-backed actually promises" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-05-07" data-title="What hardware-backed actually promises" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">7 May 2026<br>5 min read</p>
+                        <p class="meta pt-1">7 May 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-hardware-backed-promises/" class="sweep-link">What hardware-backed actually promises</a></h2>
+                            <h2 class="h3"><a href="/blog/what-hardware-backed-promises/" class="hover:underline underline-offset-4 decoration-1">What hardware-backed actually promises</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A key in the Android Keystore cannot be copied off the device, and that is the whole promise. An attacker with root can still use it. Most vault designs quietly assume more.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Android</span><span class="tag-chip">Key Management</span><span class="tag-chip">Hardware Security</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-06" data-title="Every AES-GCM key has a collision horizon" data-topic="Security &amp; Cryptography" data-minutes="6">
+                <li data-date="2026-05-06" data-title="Every AES-GCM key has a collision horizon" data-topic="Security &amp; Cryptography" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">6 May 2026<br>6 min read</p>
+                        <p class="meta pt-1">6 May 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/aes-gcm-collision-horizon/" class="sweep-link">Every AES-GCM key has a collision horizon</a></h2>
+                            <h2 class="h3"><a href="/blog/aes-gcm-collision-horizon/" class="hover:underline underline-offset-4 decoration-1">Every AES-GCM key has a collision horizon</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">With a random 96-bit nonce, AES-GCM's safety is a countdown, not a property. Compute the countdown for every key, and design so that it can never be reached.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Cryptography</span><span class="tag-chip">AES-GCM</span><span class="tag-chip">Android</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-05-01" data-title="German needs a third more room" data-topic="Mobile &amp; Games" data-minutes="5">
+                <li data-date="2026-05-01" data-title="German needs a third more room" data-topic="Mobile &amp; Games" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">1 May 2026<br>5 min read</p>
+                        <p class="meta pt-1">1 May 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/german-needs-a-third-more-room/" class="sweep-link">German needs a third more room</a></h2>
+                            <h2 class="h3"><a href="/blog/german-needs-a-third-more-room/" class="hover:underline underline-offset-4 decoration-1">German needs a third more room</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Translating an app into nine languages is a layout problem before it is a language problem. Short labels grow by a third or more and plurals go from two forms to six.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Localisation</span><span class="tag-chip">Android</span><span class="tag-chip">UX</span></div>
+                            <p class="meta mt-3">Mobile &amp; Games</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-04-24" data-title="The cube nobody actually pays" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-04-24" data-title="The cube nobody actually pays" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">24 April 2026<br>5 min read</p>
+                        <p class="meta pt-1">24 April 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/cube-nobody-actually-pays/" class="sweep-link">The cube nobody actually pays</a></h2>
+                            <h2 class="h3"><a href="/blog/cube-nobody-actually-pays/" class="hover:underline underline-offset-4 decoration-1">The cube nobody actually pays</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">CYK is quoted as cubic in sentence length. For a treebank-scale grammar the grammar term dominates until sentences are longer than people write, so shrink the grammar first.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Parsing</span><span class="tag-chip">Algorithms</span><span class="tag-chip">NLP</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-04-08" data-title="The client pays for the research" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2026-04-08" data-title="The client pays for the research" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 April 2026<br>5 min read</p>
+                        <p class="meta pt-1">8 April 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/client-pays-for-the-research/" class="sweep-link">The client pays for the research</a></h2>
+                            <h2 class="h3"><a href="/blog/client-pays-for-the-research/" class="hover:underline underline-offset-4 decoration-1">The client pays for the research</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Contract work is not a distraction from the product if every contract is chosen for what it leaves behind. A rule for picking which paying work a small product company should take.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Founding</span><span class="tag-chip">Consulting</span><span class="tag-chip">Product Strategy</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-04-03" data-title="What breaks when you leave Salesforce" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-04-03" data-title="What breaks when you leave Salesforce" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">3 April 2026<br>5 min read</p>
+                        <p class="meta pt-1">3 April 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-breaks-leaving-salesforce/" class="sweep-link">What breaks when you leave Salesforce</a></h2>
+                            <h2 class="h3"><a href="/blog/what-breaks-leaving-salesforce/" class="hover:underline underline-offset-4 decoration-1">What breaks when you leave Salesforce</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Migration cost is about references, not rows. Contacts export cleanly. What breaks is the graph, and you can measure how much will break in an afternoon, before you quote.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">CRM Migration</span><span class="tag-chip">Data Modelling</span><span class="tag-chip">Salesforce</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-31" data-title="Your ticket does not need a blockchain" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2026-03-31" data-title="Your ticket does not need a blockchain" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">31 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">31 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/ticket-does-not-need-blockchain/" class="sweep-link">Your ticket does not need a blockchain</a></h2>
+                            <h2 class="h3"><a href="/blog/ticket-does-not-need-blockchain/" class="hover:underline underline-offset-4 decoration-1">Your ticket does not need a blockchain</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A ledger earns its cost only when several parties who distrust each other must write to it. A venue's ticketing has one writer, and one writer means a signature and a row.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Architecture</span><span class="tag-chip">Blockchain</span><span class="tag-chip">Ticketing</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-30" data-title="A QR ticket is a bearer token that walks" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-03-30" data-title="A QR ticket is a bearer token that walks" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">30 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">30 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/qr-ticket-bearer-token/" class="sweep-link">A QR ticket is a bearer token that walks</a></h2>
+                            <h2 class="h3"><a href="/blog/qr-ticket-bearer-token/" class="hover:underline underline-offset-4 decoration-1">A QR ticket is a bearer token that walks</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A signature on a ticket proves it was issued, not that it is unused. Replay protection is a state problem, and it lives in one atomic write at the moment of admission.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Security</span><span class="tag-chip">QR Ticketing</span><span class="tag-chip">System Design</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-26" data-title="The lockfile your pipeline never had" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2026-03-26" data-title="The lockfile your pipeline never had" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">26 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">26 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/the-lockfile-your-pipeline-never-had/" class="sweep-link">The lockfile your pipeline never had</a></h2>
+                            <h2 class="h3"><a href="/blog/the-lockfile-your-pipeline-never-had/" class="hover:underline underline-offset-4 decoration-1">The lockfile your pipeline never had</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Package managers got lockfiles a decade ago; CI workflows did not, which is how one moved tag reached 23,000 repositories. Would your build survive the marketplace vanishing?</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">GitHub Actions</span><span class="tag-chip">Supply Chain</span><span class="tag-chip">CI/CD</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-24" data-title="Fine-tuning taught it to sound sure" data-topic="ML Foundations" data-minutes="6">
+                <li data-date="2026-03-24" data-title="Fine-tuning taught it to sound sure" data-topic="ML Foundations" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">24 March 2026<br>6 min read</p>
+                        <p class="meta pt-1">24 March 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/fine-tuning-taught-it-sound-sure/" class="sweep-link">Fine-tuning taught it to sound sure</a></h2>
+                            <h2 class="h3"><a href="/blog/fine-tuning-taught-it-sound-sure/" class="hover:underline underline-offset-4 decoration-1">Fine-tuning taught it to sound sure</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Fine-tuning makes a model more accurate and less calibrated at once: cross-entropy keeps rewarding larger logits after the answers stop changing. Refit the temperature last.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Calibration</span><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Probability</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-23" data-title="What Chomsky normal form costs you" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-03-23" data-title="What Chomsky normal form costs you" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">23 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">23 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-chomsky-normal-form-costs/" class="sweep-link">What Chomsky normal form costs you</a></h2>
+                            <h2 class="h3"><a href="/blog/what-chomsky-normal-form-costs/" class="hover:underline underline-offset-4 decoration-1">What Chomsky normal form costs you</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Converting a grammar to Chomsky normal form is taught as a formality. It can multiply the rule count many times over, and the unit-rule step, not binarisation, does the damage.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Formal Languages</span><span class="tag-chip">Parsing</span><span class="tag-chip">Grammars</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-22" data-title="The parse that quietly became zero" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-03-22" data-title="The parse that quietly became zero" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">22 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">22 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/parse-that-quietly-became-zero/" class="sweep-link">The parse that quietly became zero</a></h2>
+                            <h2 class="h3"><a href="/blog/parse-that-quietly-became-zero/" class="hover:underline underline-offset-4 decoration-1">The parse that quietly became zero</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A Viterbi parse multiplies one probability per rule. In float32 the best parse of a typical sentence underflows to zero and the argmax is a tie. Log space is not an optimisation.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Parsing</span><span class="tag-chip">Numerical Methods</span><span class="tag-chip">NLP</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-21" data-title="Counting people out is the hard part" data-topic="Product &amp; Enterprise" data-minutes="5">
+                <li data-date="2026-03-21" data-title="Counting people out is the hard part" data-topic="Product &amp; Enterprise" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">21 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">21 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/counting-people-out/" class="sweep-link">Counting people out is the hard part</a></h2>
+                            <h2 class="h3"><a href="/blog/counting-people-out/" class="hover:underline underline-offset-4 decoration-1">Counting people out is the hard part</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Gateless entry gives a perfect entry count and no exit count, so live occupancy is an estimate that drifts up all day. Show the drift, and let it decide when to count exits.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Ticketing</span><span class="tag-chip">Analytics</span><span class="tag-chip">Queueing</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-20" data-title="The pumping lemma as a model test" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2026-03-20" data-title="The pumping lemma as a model test" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">20 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">20 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/pumping-lemma-model-test/" class="sweep-link">The pumping lemma as a model test</a></h2>
+                            <h2 class="h3"><a href="/blog/pumping-lemma-model-test/" class="hover:underline underline-offset-4 decoration-1">The pumping lemma as a model test</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The pumping lemma is a doubling argument: a finite-memory recogniser that accepts a long string must accept it with the middle repeated. It tests a model for grammar versus memory.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Formal Languages</span><span class="tag-chip">Generalisation</span><span class="tag-chip">Transformers</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-19" data-title="Compound PCFGs leak context on purpose" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-03-19" data-title="Compound PCFGs leak context on purpose" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">19 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">19 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/compound-pcfgs-leak-context/" class="sweep-link">Compound PCFGs leak context on purpose</a></h2>
+                            <h2 class="h3"><a href="/blog/compound-pcfgs-leak-context/" class="hover:underline underline-offset-4 decoration-1">Compound PCFGs leak context on purpose</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A compound PCFG keeps the tree context-free so the inside algorithm still works, and lets context in through a per-sentence latent that rewrites rule probabilities.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Grammar Induction</span><span class="tag-chip">PCFG</span><span class="tag-chip">NLP</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-17" data-title="Secrets have a half-life" data-topic="Security &amp; Cryptography" data-minutes="5">
+                <li data-date="2026-03-17" data-title="Secrets have a half-life" data-topic="Security &amp; Cryptography" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">17 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">17 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/secrets-have-a-half-life/" class="sweep-link">Secrets have a half-life</a></h2>
+                            <h2 class="h3"><a href="/blog/secrets-have-a-half-life/" class="hover:underline underline-offset-4 decoration-1">Secrets have a half-life</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Leaked credentials keep working for years. The number that matters is not how many leak but how fast a leaked one stops working, and a secrets programme should be built on that.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Secrets Management</span><span class="tag-chip">CI/CD</span><span class="tag-chip">Security</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-08" data-title="Every wrong answer has an exchange rate" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2026-03-08" data-title="Every wrong answer has an exchange rate" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 March 2026<br>5 min read</p>
+                        <p class="meta pt-1">8 March 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/wrong-answer-exchange-rate/" class="sweep-link">Every wrong answer has an exchange rate</a></h2>
+                            <h2 class="h3"><a href="/blog/wrong-answer-exchange-rate/" class="hover:underline underline-offset-4 decoration-1">Every wrong answer has an exchange rate</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Accuracy rewards guessing. The fix is a penalty for wrong answers, and the penalty is not a research constant. It is a business number, and it sets the abstention threshold.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Hallucination</span><span class="tag-chip">Evaluation</span><span class="tag-chip">Helpdesk</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-03-01" data-title="One shared hour with Canada is enough" data-topic="Product &amp; Enterprise" data-minutes="6">
+                <li data-date="2026-03-01" data-title="One shared hour with Canada is enough" data-topic="Product &amp; Enterprise" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">1 March 2026<br>6 min read</p>
+                        <p class="meta pt-1">1 March 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/one-shared-hour-canada/" class="sweep-link">One shared hour with Canada is enough</a></h2>
+                            <h2 class="h3"><a href="/blog/one-shared-hour-canada/" class="hover:underline underline-offset-4 decoration-1">One shared hour with Canada is enough</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">From New Delhi, Kuala Lumpur overlaps my working day by six and a half hours and Dubai by seven and a half. Toronto and Vancouver overlap it by zero; the shared hour is made.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Remote Work</span><span class="tag-chip">Contract Work</span><span class="tag-chip">Time Zones</span></div>
+                            <p class="meta mt-3">Product &amp; Enterprise</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-02-27" data-title="The queue that joins your transaction" data-topic="Backend Architecture" data-minutes="5">
+                <li data-date="2026-02-27" data-title="The queue that joins your transaction" data-topic="Backend Architecture" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">27 February 2026<br>5 min read</p>
+                        <p class="meta pt-1">27 February 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/queue-that-joins-your-transaction/" class="sweep-link">The queue that joins your transaction</a></h2>
+                            <h2 class="h3"><a href="/blog/queue-that-joins-your-transaction/" class="hover:underline underline-offset-4 decoration-1">The queue that joins your transaction</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The reason to run background jobs from a Postgres table is not that it is cheaper than Redis. It is that the enqueue can share a transaction with the row that caused it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Background Jobs</span><span class="tag-chip">Redis</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-02-08" data-title="The phone in the house is not the child's" data-topic="Founding &amp; Impact" data-minutes="6">
+                <li data-date="2026-02-08" data-title="The phone in the house is not the child's" data-topic="Founding &amp; Impact" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">8 February 2026<br>6 min read</p>
+                        <p class="meta pt-1">8 February 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/phone-in-house-not-childs/" class="sweep-link">The phone in the house is not the child's</a></h2>
+                            <h2 class="h3"><a href="/blog/phone-in-house-not-childs/" class="hover:underline underline-offset-4 decoration-1">The phone in the house is not the child's</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">About 90 percent of rural Indian teenagers have a smartphone at home; a third own one. Learning apps run on borrowed, shared devices, and that changes what offline-first means.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Digital Access</span><span class="tag-chip">Education</span><span class="tag-chip">Android</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-01-28" data-title="What a grammar can never check" data-topic="LLM Engineering" data-minutes="6">
+                <li data-date="2026-01-28" data-title="What a grammar can never check" data-topic="LLM Engineering" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">28 January 2026<br>6 min read</p>
+                        <p class="meta pt-1">28 January 2026<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/what-a-grammar-can-never-check/" class="sweep-link">What a grammar can never check</a></h2>
+                            <h2 class="h3"><a href="/blog/what-a-grammar-can-never-check/" class="hover:underline underline-offset-4 decoration-1">What a grammar can never check</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Constrained decoding guarantees an output's shape, never its reference. Equality of two strings is the copy language, which no grammar recognises; a checker after decoding must.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Structured Output</span><span class="tag-chip">Formal Languages</span><span class="tag-chip">Constrained Decoding</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-01-17" data-title="The tokeniser does not know your grammar" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2026-01-17" data-title="The tokeniser does not know your grammar" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">17 January 2026<br>5 min read</p>
+                        <p class="meta pt-1">17 January 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/tokeniser-does-not-know-grammar/" class="sweep-link">The tokeniser does not know your grammar</a></h2>
+                            <h2 class="h3"><a href="/blog/tokeniser-does-not-know-grammar/" class="hover:underline underline-offset-4 decoration-1">The tokeniser does not know your grammar</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Constrained decoding is sold as a parser masking logits, but the model emits tokens that ignore the parser's boundaries. The tokens that straddle a boundary set the cost.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Structured Output</span><span class="tag-chip">Tokenisation</span><span class="tag-chip">LLM Inference</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2026-01-13" data-title="The user reads at five tokens a second" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2026-01-13" data-title="The user reads at five tokens a second" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 January 2026<br>5 min read</p>
+                        <p class="meta pt-1">13 January 2026<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/user-reads-five-tokens-a-second/" class="sweep-link">The user reads at five tokens a second</a></h2>
+                            <h2 class="h3"><a href="/blog/user-reads-five-tokens-a-second/" class="hover:underline underline-offset-4 decoration-1">The user reads at five tokens a second</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">For a streamed answer, decode speed only needs to beat the reader. Adults read about 238 words a minute, so speed above a floor is invisible; spend the capacity elsewhere.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Inference</span><span class="tag-chip">Latency</span><span class="tag-chip">LLM Serving</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-12-18" data-title="A LoRA adapter is a poor place for facts" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2025-12-18" data-title="A LoRA adapter is a poor place for facts" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">18 December 2025<br>5 min read</p>
+                        <p class="meta pt-1">18 December 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/lora-adapter-poor-place-for-facts/" class="sweep-link">A LoRA adapter is a poor place for facts</a></h2>
+                            <h2 class="h3"><a href="/blog/lora-adapter-poor-place-for-facts/" class="hover:underline underline-offset-4 decoration-1">A LoRA adapter is a poor place for facts</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">LoRA updates are low-rank and learn less new knowledge than full fine-tuning. Adapters hold format well and facts badly, and facts change faster than anyone retrains.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">LoRA</span><span class="tag-chip">RAG</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-12-13" data-title="The flash loan is free until it reverts" data-topic="Web3 &amp; DeFi" data-minutes="5">
+                <li data-date="2025-12-13" data-title="The flash loan is free until it reverts" data-topic="Web3 &amp; DeFi" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">13 December 2025<br>5 min read</p>
+                        <p class="meta pt-1">13 December 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/flash-loan-free-until-it-reverts/" class="sweep-link">The flash loan is free until it reverts</a></h2>
+                            <h2 class="h3"><a href="/blog/flash-loan-free-until-it-reverts/" class="hover:underline underline-offset-4 decoration-1">The flash loan is free until it reverts</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Aave's premium is the smallest cost a flash-loan arbitrageur pays. The real cost is gas burned on attempts that revert, and that cost depends on how the transaction was sent.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Flash Loans</span><span class="tag-chip">Aave</span><span class="tag-chip">MEV</span></div>
+                            <p class="meta mt-3">Web3 &amp; DeFi</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-11-17" data-title="Autoscaling buys you the next spike" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2025-11-17" data-title="Autoscaling buys you the next spike" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">17 November 2025<br>5 min read</p>
+                        <p class="meta pt-1">17 November 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/autoscaling-buys-the-next-spike/" class="sweep-link">Autoscaling buys you the next spike</a></h2>
+                            <h2 class="h3"><a href="/blog/autoscaling-buys-the-next-spike/" class="hover:underline underline-offset-4 decoration-1">Autoscaling buys you the next spike</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Reactive autoscaling cannot serve the spike that triggers it. The new capacity arrives after a chain of delays that add up to minutes. What it buys is the spike after this one.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">AWS</span><span class="tag-chip">Autoscaling</span><span class="tag-chip">Capacity</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-11-10" data-title="The third adult in every classroom app" data-topic="Founding &amp; Impact" data-minutes="6">
+                <li data-date="2025-11-10" data-title="The third adult in every classroom app" data-topic="Founding &amp; Impact" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">10 November 2025<br>6 min read</p>
+                        <p class="meta pt-1">10 November 2025<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/third-adult-in-classroom-app/" class="sweep-link">The third adult in every classroom app</a></h2>
+                            <h2 class="h3"><a href="/blog/third-adult-in-classroom-app/" class="hover:underline underline-offset-4 decoration-1">The third adult in every classroom app</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">AI tutors solve the content bottleneck, but the best Indian evidence for software tutoring came from staffed centres. The unpriced input is the adult who makes the child sit down.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Education</span><span class="tag-chip">AI Tutors</span><span class="tag-chip">Philanthropy</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-11-04" data-title="The pumping lemma is pigeonhole on trees" data-topic="NLP &amp; Parsing" data-minutes="5">
+                <li data-date="2025-11-04" data-title="The pumping lemma is pigeonhole on trees" data-topic="NLP &amp; Parsing" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">4 November 2025<br>5 min read</p>
+                        <p class="meta pt-1">4 November 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/pumping-lemma-pigeonhole-trees/" class="sweep-link">The pumping lemma is pigeonhole on trees</a></h2>
+                            <h2 class="h3"><a href="/blog/pumping-lemma-pigeonhole-trees/" class="hover:underline underline-offset-4 decoration-1">The pumping lemma is pigeonhole on trees</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Students learn the pumping lemma as a five-variable spell. It is one observation: a tall parse tree repeats a nonterminal, and a repeated nonterminal is a subtree you can copy.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Formal Languages</span><span class="tag-chip">Proofs</span><span class="tag-chip">NLP</span></div>
+                            <p class="meta mt-3">NLP &amp; Parsing</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-09-03" data-title="There are two gaps, not one" data-topic="Backend Architecture" data-minutes="6">
+                <li data-date="2025-09-03" data-title="There are two gaps, not one" data-topic="Backend Architecture" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">3 September 2025<br>6 min read</p>
+                        <p class="meta pt-1">3 September 2025<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/there-are-two-gaps-not-one/" class="sweep-link">There are two gaps, not one</a></h2>
+                            <h2 class="h3"><a href="/blog/there-are-two-gaps-not-one/" class="hover:underline underline-offset-4 decoration-1">There are two gaps, not one</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Every write-then-publish has two places to crash. The outbox pattern closes only the first, so a team that stops there has traded lost events for duplicated ones.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Event-Driven</span><span class="tag-chip">PostgreSQL</span><span class="tag-chip">Reliability</span></div>
+                            <p class="meta mt-3">Backend Architecture</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-09-01" data-title="Your similarity threshold has no zero" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2025-09-01" data-title="Your similarity threshold has no zero" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">1 September 2025<br>5 min read</p>
+                        <p class="meta pt-1">1 September 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/similarity-threshold-has-no-zero/" class="sweep-link">Your similarity threshold has no zero</a></h2>
+                            <h2 class="h3"><a href="/blog/similarity-threshold-has-no-zero/" class="hover:underline underline-offset-4 decoration-1">Your similarity threshold has no zero</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">A cosine threshold of 0.8 is not 80 percent of anything. Every embedding model puts unrelated text at its own baseline, and a threshold only means something measured above it.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Embeddings</span><span class="tag-chip">Vector Search</span><span class="tag-chip">RAG</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-08-22" data-title="Timeouts run in two directions" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2025-08-22" data-title="Timeouts run in two directions" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">22 August 2025<br>5 min read</p>
+                        <p class="meta pt-1">22 August 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/timeouts-run-in-two-directions/" class="sweep-link">Timeouts run in two directions</a></h2>
+                            <h2 class="h3"><a href="/blog/timeouts-run-in-two-directions/" class="hover:underline underline-offset-4 decoration-1">Timeouts run in two directions</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Through a proxy chain, idle timeouts must get longer as you go inward and deadlines must get shorter. Most timeout bugs are one of those staircases built the wrong way round.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Reverse Proxies</span><span class="tag-chip">Node.js</span><span class="tag-chip">Reliability</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-07-28" data-title="The number that grows before the loss spikes" data-topic="ML Foundations" data-minutes="6">
+                <li data-date="2025-07-28" data-title="The number that grows before the loss spikes" data-topic="ML Foundations" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">28 July 2025<br>6 min read</p>
+                        <p class="meta pt-1">28 July 2025<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/number-grows-before-loss-spikes/" class="sweep-link">The number that grows before the loss spikes</a></h2>
+                            <h2 class="h3"><a href="/blog/number-grows-before-loss-spikes/" class="hover:underline underline-offset-4 decoration-1">The number that grows before the loss spikes</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Loss spikes in transformer runs are preceded by growth of the largest attention logit. QK-norm, z-loss and QK-clip bound that quantity, so log it rather than waiting for the loss.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Training Dynamics</span><span class="tag-chip">Transformers</span><span class="tag-chip">Numerics</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-06-09" data-title="Restore time is the only backup metric" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2025-06-09" data-title="Restore time is the only backup metric" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">9 June 2025<br>5 min read</p>
+                        <p class="meta pt-1">9 June 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/restore-time-only-backup-metric/" class="sweep-link">Restore time is the only backup metric</a></h2>
+                            <h2 class="h3"><a href="/blog/restore-time-only-backup-metric/" class="hover:underline underline-offset-4 decoration-1">Restore time is the only backup metric</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Backup success rate is a vanity number. The number that decides whether a company survives is how long a restore takes from nothing, and in every public postmortem it ran long.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Disaster Recovery</span><span class="tag-chip">Backups</span><span class="tag-chip">Postmortems</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-05-03" data-title="Your test set has been seen before" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2025-05-03" data-title="Your test set has been seen before" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">3 May 2025<br>5 min read</p>
+                        <p class="meta pt-1">3 May 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/test-set-seen-before/" class="sweep-link">Your test set has been seen before</a></h2>
+                            <h2 class="h3"><a href="/blog/test-set-seen-before/" class="hover:underline underline-offset-4 decoration-1">Your test set has been seen before</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Near-duplicates across the split boundary are the commonest reason a held-out score is not a generalisation score. Dedupe before you split, and report the overlap next to accuracy.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Data Pipelines</span><span class="tag-chip">Evaluation</span><span class="tag-chip">Deduplication</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-04-24" data-title="Publish the denominator" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2025-04-24" data-title="Publish the denominator" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">24 April 2025<br>5 min read</p>
+                        <p class="meta pt-1">24 April 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/publish-the-denominator/" class="sweep-link">Publish the denominator</a></h2>
+                            <h2 class="h3"><a href="/blog/publish-the-denominator/" class="hover:underline underline-offset-4 decoration-1">Publish the denominator</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Impact reports count outputs and drop two numbers: how many were eligible, and what would have happened anyway. A metric with no baseline would not ship, so do not fund one.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Philanthropy</span><span class="tag-chip">Measurement</span><span class="tag-chip">Evidence</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-04-20" data-title="The judge shares the defendant's blind spots" data-topic="LLM Engineering" data-minutes="5">
+                <li data-date="2025-04-20" data-title="The judge shares the defendant's blind spots" data-topic="LLM Engineering" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">20 April 2025<br>5 min read</p>
+                        <p class="meta pt-1">20 April 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/judge-shares-blind-spots/" class="sweep-link">The judge shares the defendant's blind spots</a></h2>
+                            <h2 class="h3"><a href="/blog/judge-shares-blind-spots/" class="hover:underline underline-offset-4 decoration-1">The judge shares the defendant's blind spots</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">An LLM judge is trained on nearly the same data as the model it grades, so their errors are correlated. Judge scores inflate on the hard items; sample the calibration set there.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Evaluation</span><span class="tag-chip">LLM-as-Judge</span></div>
+                            <p class="meta mt-3">LLM Engineering</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-04-07" data-title="Nutrition has no app" data-topic="Founding &amp; Impact" data-minutes="5">
+                <li data-date="2025-04-07" data-title="Nutrition has no app" data-topic="Founding &amp; Impact" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">7 April 2025<br>5 min read</p>
+                        <p class="meta pt-1">7 April 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/nutrition-has-no-app/" class="sweep-link">Nutrition has no app</a></h2>
+                            <h2 class="h3"><a href="/blog/nutrition-has-no-app/" class="hover:underline underline-offset-4 decoration-1">Nutrition has no app</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Technologists fund education because it looks like an information problem and skip nutrition because it does not. The evidence on school meals says that instinct is backwards.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Philanthropy</span><span class="tag-chip">Nutrition</span><span class="tag-chip">Education</span></div>
+                            <p class="meta mt-3">Founding &amp; Impact</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-02-15" data-title="Four bits are enough, three are not" data-topic="ML Foundations" data-minutes="5">
+                <li data-date="2025-02-15" data-title="Four bits are enough, three are not" data-topic="ML Foundations" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">15 February 2025<br>5 min read</p>
+                        <p class="meta pt-1">15 February 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/four-bits-enough-three-not/" class="sweep-link">Four bits are enough, three are not</a></h2>
+                            <h2 class="h3"><a href="/blog/four-bits-enough-three-not/" class="hover:underline underline-offset-4 decoration-1">Four bits are enough, three are not</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Quantisation error is a group's range divided by its levels, and a few outlier weights set the range for everyone. Sixteen levels leave the bulk enough resolution; eight do not.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Quantisation</span><span class="tag-chip">Linear Algebra</span><span class="tag-chip">Inference</span></div>
+                            <p class="meta mt-3">ML Foundations</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2025-01-09" data-title="Stale is a feature" data-topic="DevOps &amp; Cloud" data-minutes="5">
+                <li data-date="2025-01-09" data-title="Stale is a feature" data-topic="DevOps &amp; Cloud" data-minutes="5">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">9 January 2025<br>5 min read</p>
+                        <p class="meta pt-1">9 January 2025<br>5 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/stale-is-a-feature/" class="sweep-link">Stale is a feature</a></h2>
+                            <h2 class="h3"><a href="/blog/stale-is-a-feature/" class="hover:underline underline-offset-4 decoration-1">Stale is a feature</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">Most origins that fall over could have kept serving for hours if the CDN had been told a slightly old answer was acceptable. Write that tolerance down per route, in one header.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">CDN</span><span class="tag-chip">Caching</span><span class="tag-chip">Cloudflare</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2024-08-20" data-title="A content update is code" data-topic="DevOps &amp; Cloud" data-minutes="6">
+                <li data-date="2024-08-20" data-title="A content update is code" data-topic="DevOps &amp; Cloud" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">20 August 2024<br>6 min read</p>
+                        <p class="meta pt-1">20 August 2024<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/content-update-is-code/" class="sweep-link">A content update is code</a></h2>
+                            <h2 class="h3"><a href="/blog/content-update-is-code/" class="hover:underline underline-offset-4 decoration-1">A content update is code</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">CrowdStrike staged its sensor code but shipped the Channel File 291 update, filed as data, with no canary. Anything that changes what a fleet executes is code and ships like code.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">CrowdStrike</span><span class="tag-chip">Staged Rollouts</span><span class="tag-chip">Postmortems</span></div>
+                            <p class="meta mt-3">DevOps &amp; Cloud</p>
                         </div>
                     </div>
                 </li>
-                <li class="reveal" data-date="2024-05-14" data-title="The tarball is not the repository" data-topic="Security &amp; Cryptography" data-minutes="6">
+                <li data-date="2024-05-14" data-title="The tarball is not the repository" data-topic="Security &amp; Cryptography" data-minutes="6">
                     <div class="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3">
-                        <p class="mono-meta text-muted pt-1.5">14 May 2024<br>6 min read</p>
+                        <p class="meta pt-1">14 May 2024<br>6 min read</p>
                         <div>
-                            <h2 class="h3-serif" style="font-weight:500;"><a href="/blog/tarball-is-not-the-repository/" class="sweep-link">The tarball is not the repository</a></h2>
+                            <h2 class="h3"><a href="/blog/tarball-is-not-the-repository/" class="hover:underline underline-offset-4 decoration-1">The tarball is not the repository</a></h2>
                             <p class="text-body mt-2 max-w-[62ch]">The xz backdoor's trigger was never in git, only in the signed release tarballs that distributions compiled. Build from the tag, and treat test files as code.</p>
-                            <div class="flex flex-wrap gap-2 mt-4"><span class="tag-chip">Supply Chain</span><span class="tag-chip">Open Source</span><span class="tag-chip">Release Engineering</span></div>
+                            <p class="meta mt-3">Security &amp; Cryptography</p>
                         </div>
                     </div>
                 </li>
             </ul>
-            <div class="plate p-8 md:p-10 mt-12 reveal">
-                <h2 class="h3-serif" style="font-weight:500;">Get new posts by email</h2>
-                <p class="text-body mt-2 max-w-xl">Occasional essays on engineering, AI, and building for the people technology leaves behind.</p>
+            <div class="mt-16 pt-10 border-t border-hairline">
+                <h2 class="h3">Get new posts by email</h2>
+                <p class="text-body mt-2 max-w-xl">Occasional essays on engineering, AI, and building for people technology leaves out.</p>
                 <form class="subscribe flex flex-col sm:flex-row gap-3 mt-6 max-w-md" action="https://api.follow.it/subscription-form/OXc0eEZBSU9VTkI0cmI3WEI0cEtmU3FMcXVEclJEdHcwYnZGeTI4UmNWL3NZckpiK1FOTXgrQ0VNT09rS29ieks3bkxnTC9UeFFEQVdjRFFKbWFKNG1wNUhFQnBVZnVqT2FNbGxSSnRMT1Q3OW9yTUhQYVJNTXpxdzlvOGFYaHN8TmtrMnZyaE5OVnBmRi8xNlo5Qmd6bTZqOWlRbmF6cnNWeXYxNW0vS1FhZz0=/8" method="post" target="_blank" rel="noopener">
                     <label for="nl-email" class="sr-only">Email address</label>
                     <input type="email" name="email" id="nl-email" placeholder="you@example.com" required autocomplete="email">
                     <button type="submit" class="btn-ink shrink-0">Subscribe</button>
                 </form>
-                <p class="mono-meta text-muted mt-3">One email per new post. Unsubscribe any time.</p>
-                <a href="/subscribe/" class="sweep-link inline-flex items-center gap-2 text-gold-deep font-[550] text-sm mt-5 whitespace-nowrap"><svg class="icon text-xs" aria-hidden="true"><use href="/assets/icons.svg#i-rss"></use></svg> Subscribe with RSS</a>
+                <p class="meta mt-3">One email per new post. Unsubscribe any time.</p>
+                <p class="links mt-5"><a href="/subscribe/" class="link">Or follow the RSS feed</a></p>
             </div>
             </div>
         </section>
     </main>
-    <footer class="bg-dark-3 border-t border-white/[0.08]">
-        <div class="max-w-content mx-auto px-6 py-14 grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+    <footer class="site-foot">
+        <div class="wrap foot-grid">
             <div>
-                <a href="/" class="font-display text-2xl" style="color:#f5f2ea; font-weight:400;">Mohd Shayan<span class="text-gold-bright">.</span></a>
-                <p class="text-sm mt-3 max-w-xs leading-relaxed" style="color:rgba(245,242,234,0.55);">Product Engineer, AI Entrepreneur &amp; Philanthropist. Building technology with purpose.</p>
-                <div class="flex gap-3 mt-6">
-                    <a href="mailto:contact@mohdshayan.com" class="social social-dark" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-envelope-simple"></use></svg></a>
-                    <a href="https://www.linkedin.com/in/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-linkedin-logo"></use></svg></a>
-                    <a href="https://github.com/shayanmohd" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github-logo"></use></svg></a>
-                    <a href="https://instagram.com/mohdshayanx" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-instagram-logo"></use></svg></a>
-                    <a href="https://x.com/mohdshayanX" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-x-logo"></use></svg></a>
-                    <a href="https://www.reddit.com/user/mohdshayan" target="_blank" rel="noopener noreferrer" class="social social-dark" aria-label="Reddit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-reddit-logo"></use></svg></a>
-                </div>
+                <a href="/" class="wordmark" style="color:var(--ink)">Mohd Shayan</a>
+                <p class="meta">© 2026 Mohd Shayan, FRSA FRGS</p>
             </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Explore</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="/#about" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">About</a></li>
-                    <li><a href="/#ventures" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Ventures</a></li>
-                    <li><a href="/#impact" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Impact</a></li>
-                    <li><a href="/#recognition" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Recognition</a></li>
-                    <li><a href="/#publications" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Research</a></li>
-                    <li><a href="/#projects" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Work</a></li>
-                    <li><a href="/blog/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Blog</a></li>
-                    <li><a href="/tools/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Free tools</a></li>
-                    <li><a href="/philanthropy/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Philanthropy</a></li>
-                    <li><a href="https://demo.mohdshayan.com/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Demos</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-gold-bright mb-5">Connect</p>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="mailto:contact@mohdshayan.com" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">contact@mohdshayan.com</a></li>
-                    <li><a href="tel:+918920038741" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">+91 89200 38741</a></li>
-                    <li><a href="/uploads/resume.pdf" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);" download>Download Résumé</a></li>
-                    <li><a href="/subscribe/" class="sweep-link on-dark transition-colors" style="color:rgba(245,242,234,0.66);">Subscribe</a></li>
-                </ul>
-            </div>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="/blog/">Writing</a>
+                <a href="/tools/">Free tools</a>
+                <a href="/philanthropy/">Philanthropy</a>
+                <a href="/film/">Film</a>
+                <a href="https://demo.mohdshayan.com/">Demos</a>
+                <a href="/subscribe/">Subscribe</a>
+                <a href="mailto:contact@mohdshayan.com">Email</a>
+                <a href="/uploads/resume.pdf" download>Résumé</a>
+            </nav>
         </div>
-        <div class="border-t border-white/[0.08]">
-            <div class="max-w-content mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs" style="color:rgba(245,242,234,0.4);">
-                <span>© 2026 Mohd Shayan, FRSA FRGS. All rights reserved.</span>
-                <span>mohdshayan.com</span>
-            </div>
-        </div>
-        <div class="gilt-edge" aria-hidden="true"></div>
     </footer>
     <script src="/assets/site.js" defer></script>
 </body>

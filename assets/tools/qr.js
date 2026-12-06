@@ -48,7 +48,7 @@ function update() {
     const code = encode(text, radio('ecc'));
     current = { code, fg, bg, margin, text, type };
     stage.innerHTML = toSvg(code, { fg, bg, margin, title: `QR code for this ${DESCRIBE[type]}` });
-    $('#qr-meta').textContent = `Version ${code.version} · ${code.size}×${code.size} modules · ${code.bytes} bytes`;
+    $('#qr-meta').textContent = `Version ${code.version}, ${code.size}×${code.size} modules, ${code.bytes} bytes`;
     buttons.forEach(b => { b.disabled = false; });
     const ratio = contrast(fg, bg);
     if (isInverted(fg, bg)) warn.textContent = 'Light code on a dark background: many scanners cannot read inverted codes.';
@@ -64,7 +64,7 @@ function update() {
 const updateSoon = debounce(update, 60);
 form.addEventListener('input', updateSoon);
 form.addEventListener('change', update);
-$('#qr-reset').addEventListener('click', () => { $('#qr-fg').value = '#1a1814'; $('#qr-bg').value = '#ffffff'; update(); });
+$('#qr-reset').addEventListener('click', () => { $('#qr-fg').value = '#000000'; $('#qr-bg').value = '#ffffff'; update(); });
 
 // ---------- export ----------
 function canvasFor(c) {

@@ -10,7 +10,7 @@ Visit the live site: [https://mohdshayan.com](https://mohdshayan.com)
 
 ## 📋 Features
 
-- **Modern Design**: Warm-paper editorial theme with a single gilt accent, plus a persisted dark mode
+- **Design**: Monochrome, Swiss-grid layout set in Archivo (variable width and weight); Newsreader only for blog prose. The homepage opens on a black stage: the name set edge to edge, a cutout portrait in front of it with one key light and its cast shadow, and a frosted dock. A persisted dark mode
 - **Responsive**: Fully responsive design for all devices
 - **Fast Performance**: Static HTML, a 7 KB compiled stylesheet, a 7 KB icon sprite, and self-hosted fonts; no runtime CSS compiler and no icon webfonts
 - **SEO Optimized**: Comprehensive meta tags, Open Graph, Twitter Cards, Schema.org structured data
@@ -34,6 +34,11 @@ npm test             # unit tests for the tools' logic
 - `scripts/build-icons.mjs` lists the Phosphor icons in use and writes `assets/icons.svg`. Add a name to the list, rebuild, and reference it with `<use href="/assets/icons.svg#i-name">`.
 - `scripts/build-pages.mjs` generates `/blog/`, each post, `/feed.xml`, `/philanthropy/`, `/demo/` and `/tools/` from `content/`, plus `/film/`.
 - `scripts/build-tool-vendor.mjs` copies the QR encoder and the EFF passphrase wordlist from `node_modules` into `assets/tools/vendor/`.
+
+### Homepage stage and neural engine
+
+- `assets/hero/shayan-a-*.webp` and `shayan-b-*.webp` are the two portrait cutouts, aligned on the eyes in one 913 by 1400 frame. `assets/home.js` draws them with WebGL: moving the pointer over the figure wipes through to the other portrait in a liquid blob, and the two faces in the dock swap them. Without WebGL, or with reduced motion, the plain photograph shows and the dock still swaps it.
+- The neural engine section runs `assets/engine/digits-mlp.bin` (a 64-256-256-10 perceptron, 85,002 int8 weights, plus the 360 held-out scikit-learn digits) on the CPU in `assets/engine/cpu-worker.js`, or on the GPU through WebGPU, and flies each digit it reads through the tunnel at a speed set by the measured rate. It only runs while the section is on screen.
 
 ### Writing a post
 
