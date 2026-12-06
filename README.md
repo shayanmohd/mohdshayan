@@ -10,7 +10,7 @@ Visit the live site: [https://mohdshayan.com](https://mohdshayan.com)
 
 ## 📋 Features
 
-- **Design**: Monochrome, Swiss-grid layout set in Archivo (variable width and weight); Newsreader only for blog prose. The homepage opens on a black stage: the name set edge to edge, a cutout portrait in front of it with one key light and its cast shadow, and a frosted dock. A persisted dark mode
+- **Design**: Black, grey and silver with a little yellow, a Swiss-grid layout set in Archivo (variable width and weight); Newsreader only for blog prose. The homepage opens on a black stage: the name set edge to edge, a cutout portrait in front of it with one key light and its cast shadow, and a frosted dock. A persisted dark mode. Every design rule, and where it came from, is in [DESIGN.md](DESIGN.md)
 - **Responsive**: Fully responsive design for all devices
 - **Fast Performance**: Static HTML, a 7 KB compiled stylesheet, a 7 KB icon sprite, and self-hosted fonts; no runtime CSS compiler and no icon webfonts
 - **SEO Optimized**: Comprehensive meta tags, Open Graph, Twitter Cards, Schema.org structured data
