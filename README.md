@@ -38,6 +38,7 @@ npm test             # unit tests for the tools' logic
 ### Homepage stage and neural engine
 
 - `assets/hero/shayan-a-*.webp` and `shayan-b-*.webp` are the two portrait cutouts, aligned on the eyes in one 913 by 1400 frame. `assets/home.js` draws them with WebGL: moving the pointer over the figure wipes through to the other portrait in a liquid blob, and the two faces in the dock swap them. Without WebGL, or with reduced motion, the plain photograph shows and the dock still swaps it.
+- To touch up a cutout by hand, run `npm run hero:touchup`. It opens an editor in the browser (Chrome, on a Mac) with both portraits: erase or restore the edge with a brush or a lasso, check it on black, white or blue with the shadows lifted, and Save writes the 1400 and 800 px files and the dock thumbnail back into `assets/hero`. Restore goes back as far as the file was when the editor opened; `git checkout -- assets/hero` goes back to the last commit.
 - The neural engine section runs `assets/engine/digits-mlp.bin` (a 64-256-256-10 perceptron, 85,002 int8 weights, plus the 360 held-out scikit-learn digits) on the CPU in `assets/engine/cpu-worker.js`, or on the GPU through WebGPU, and flies each digit it reads through the tunnel at a speed set by the measured rate. It only runs while the section is on screen.
 
 ### Writing a post
