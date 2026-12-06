@@ -280,17 +280,18 @@ body.menu-open .site-head .icon-btn-round { border-color: var(--rule-strong); }
     background: radial-gradient(130% 160% at 34% -20%, #ffffff 0%, #e4e4e4 30%, #a9a9a9 62%, #6e6e6e 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 1023px) { .stage { --name-stretch: 100%; --name-k: 4.54; } }
-@media (max-width: 639px) { .stage { --name-stretch: 72%; --name-k: 3.36; --name-top: 19%; } }
+@media (max-width: 639px) { .stage { --name-stretch: 72%; --name-k: 3.36; --name-top: 25%; } }
 
 .hero-figure { position: absolute; z-index: 2; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%);
-    height: min(84%, 72rem); aspect-ratio: 913 / 1400;
+    /* never wider than the screen: the sunglasses pose fills the frame from elbow to elbow */
+    height: min(84%, 72rem, calc((100vw - 1rem) * 1400 / 913)); aspect-ratio: 913 / 1400;
     /* The figure's own shadow: thrown down and right by the key light, it only shows where it lands on the letters */
     filter: drop-shadow(1.75rem 1.4rem 1.4rem rgba(0, 0, 0, .62)); }
 .hero-figure img, .hero-figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-figure canvas { opacity: 0; transition: opacity .3s linear; touch-action: pan-y; }
 .hero-figure.gl canvas { opacity: 1; }
 .hero-figure.gl img { visibility: hidden; }
-@media (max-width: 639px) { .hero-figure { height: 74%; } }
+@media (max-width: 639px) { .hero-figure { height: min(74%, calc((100vw - 1rem) * 1400 / 913)); } }
 
 .hero-spec { position: absolute; z-index: 3; bottom: clamp(1.5rem, 4.5svh, 2.75rem); margin: 0; display: none; gap: .9rem; font-size: .875rem; line-height: 1.35; max-width: 15rem; }
 .hero-spec dt { color: var(--stage-muted); }
