@@ -13,7 +13,7 @@ In one sentence: a black stage with a silver name and one person standing in fro
 
 ## Colour
 
-Mostly black and silver. Greys carry secondary text and lines. One yellow appears in five small places and nowhere else.
+Mostly black and silver. Greys carry secondary text and lines. One yellow: every heading in dark mode, plus five small marks.
 
 ### Tokens
 
@@ -30,6 +30,7 @@ Defined in `src/site.css` (`:root` for light, `html[data-theme="dark"]` for dark
 | `--rule` | `#d5d9de` | `#25282c` | hairlines between rows |
 | `--rule-strong` | `#a9afb6` | `#43484e` | input borders, table heads |
 | `--focus` | `#000000` | `var(--signal)` | keyboard focus ring |
+| `--heading` | `var(--ink)` | `var(--signal)` | headings, lead lines, row labels |
 | `--btn-primary-bg`, `-fg`, `-hover` | `#000000`, `#eef0f2`, `#2e3236` | `#d8dce1`, `#000000`, `#bcc1c7` | primary buttons |
 | `--stage` | `#000000` | `#000000` | the homepage stage |
 | `--stage-ink`, `--stage-muted` | `#dde1e5`, `#8a9097` | same | text on the stage |
@@ -46,7 +47,11 @@ Surfaces that stay dark in both modes (the stage, the neural engine, the tools' 
 
 ### The yellow
 
-`#ffd21f`, token `--signal`. It is used in exactly these places:
+`#ffd21f`, token `--signal`.
+
+**Headings, in dark mode.** Every heading takes its colour from `--heading`, which is yellow in dark mode and black in light mode, because yellow on the silver background can't be read. That covers page and section titles (`.h2`, `.h-sec`), sub-headings (`.h3`, `.h3-serif`, `.card-title`), headings inside posts, the group headings on the blog and tools indexes, the lead line under a title (`.lead`), the labels in definition rows (`.rows dt`, such as "Running on" and "Education"), FAQ questions, chart titles, and the two fellowship lines under FRSA and FRGS. The big SHAYAN on the stage stays silver, and so do the company lines under the Experience roles and tool results set in `.display-m`.
+
+**Small marks**, in exactly these places:
 
 1. The ring around the selected face in the homepage dock.
 2. The speed line in the neural engine.
@@ -54,7 +59,7 @@ Surfaces that stay dark in both modes (the stage, the neural engine, the tools' 
 4. Selected text: yellow behind black text, in both modes.
 5. Keyboard focus rings on black: dark mode, the stage, the engine and the tools' result panels. On silver the ring stays black, because yellow on silver is too faint to see.
 
-Never use it for text on silver, headings, buttons, large fills, borders around content or hover states. A new use has to mark something the visitor needs to notice; take an old use out rather than adding a sixth, and list it here.
+Beyond headings and these five marks, don't use it: not for body text, links, buttons, large fills, borders around content or hover states. A new mark has to point at something the visitor needs to notice; take an old one out rather than adding a sixth, and list it here.
 
 ### Colours outside the palette, on purpose
 
@@ -69,7 +74,7 @@ These carry data or state, so they keep distinct hues:
 - `src/site.css`: the tokens, and the fixed values on the stage, dock, engine, result panels, lightbox and image compare slider.
 - `assets/home.js`: the browser-bar colour while the stage is on screen, the tunnel's stars (`rgba(214,220,228)`), its digit tiles (silver `230,234,238`) and the yellow behind misread digits.
 - `assets/site.js`, `scripts/build-pages.mjs`, `404.html`: the browser-bar colour (`theme-color`: `#000000` dark, `#eef0f2` light).
-- `index.html`: the stroke of the engine's speed line.
+- `index.html`: the stroke of the engine's speed line, and the two fellowship lines (`color:var(--heading)`).
 
 After changing any of them: `npm run build && npm test`.
 
@@ -179,7 +184,7 @@ The reel's caption credits its examples to @offbrand.studio, @lando, @shopify, j
 ## Before shipping a visual change
 
 1. Check it against the 20 tells. A quick search for the characters: `grep -rn --include=*.html --exclude-dir=node_modules "·\|→\|↗\|✨" .`; the arrows in the tools' "input → output" examples are content and stay. Then read any new copy for "quiet", "real" and fragments.
-2. Yellow in the five places above and nowhere else.
+2. Yellow only on headings in dark mode and the five marks above.
 3. Light and dark mode, on desktop and on a phone.
 4. Reduced motion.
 5. `npm run build && npm test`.
