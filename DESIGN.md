@@ -49,7 +49,7 @@ Surfaces that stay dark in both modes (the stage, the neural engine, the tools' 
 
 `#ffd21f`, token `--signal`.
 
-**Headings, in dark mode.** Every heading takes its colour from `--heading`, which is yellow in dark mode and black in light mode, because yellow on the silver background can't be read. That covers page and section titles (`.h2`, `.h-sec`), sub-headings (`.h3`, `.h3-serif`, `.card-title`), headings inside posts, the group headings on the blog and tools indexes, the lead line under a title (`.lead`), the labels in definition rows (`.rows dt`, such as "Running on" and "Education"), FAQ questions, chart titles, and the two fellowship lines under FRSA and FRGS. The big SHAYAN on the stage stays silver, and so do the company lines under the Experience roles and tool results set in `.display-m`.
+**Headings, in dark mode.** Every heading takes its colour from `--heading`, which is yellow in dark mode and black in light mode, because yellow on the silver background can't be read. That covers page titles (`.h2`), sub-headings (`.h3`, `.h3-serif`, `.card-title`), headings inside posts, the group headings on the blog and tools indexes, the lead line under a title (`.lead`), the labels in definition rows (`.rows dt`, such as "Running on" and "Education"), FAQ questions, chart titles, and the two fellowship lines under FRSA and FRGS. The homepage's left-column section titles (`.h-sec`: About, Experience, Philanthropy and the rest) stay silver, as do the big SHAYAN on the stage, the company lines under the Experience roles and tool results set in `.display-m`.
 
 **Small marks**, in exactly these places:
 

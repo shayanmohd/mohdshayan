@@ -182,6 +182,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
     font-family: var(--font-sans); font-weight: 760; font-stretch: 116%;
     letter-spacing: -0.042em; line-height: .98; color: var(--heading); overflow-wrap: break-word;
 }
+/* the homepage's left-column section titles stay silver */
+.h-sec { color: var(--ink); }
 .h-sec { font-size: clamp(2.125rem, 1.5rem + 2vw, 3.25rem); }
 .h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4.25rem); }
 .h-display { font-size: clamp(3rem, 2rem + 5vw, 6.5rem); }
